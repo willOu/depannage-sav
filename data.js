@@ -198,6 +198,9 @@ const NOTICES = {
 };
 
 const CHANGELOG = [
+  { v: "3.01.1", date: "2026-12-01", titre: "LBA ONE-C : code ADMIN 1981", items: [
+    "Le mot de passe du profil ADMIN de la carte ONE-C (paramètres administrateur) est noté sur les deux fiches LBA concernées : 1981 (il était indiqué « à demander au SAV »)"
+  ] },
   { v: "3.01", date: "2026-12-01", titre: "V2 HYPERFOR 4000-I (coulissant 4 000 kg, armoire HEAVY1)", items: [
     "Nouvelle fiche V2 HYPERFOR 4000-I, rangée sous AFCA / ABLE V2 : bornier complet (carte supérieure S1 à S9, H1 à H8, E1 à E5, T1-T2 ; carte inférieure moteur, relais REL1 / REL2 / REL3, clignotant), LED, erreurs ERR1 à ERR12 avec la marche à suivre, INIT et HALT",
     "Tous les paramètres du menu PRG avec valeurs usine (MODE, DIR, vitesses VEL / VEL.R, rampes, frein, ING1 à ING3, FOT1 / FOT2, COS1 / COS2, relais), auto-apprentissage de la course, compteur de cycles, homme mort d'urgence",
@@ -54906,9 +54909,9 @@ const MARQUES = [
         }
       ],
       "parametres": {
-        "intro": "Tous les réglages se font dans le menu de la carte ONE-C (profils OP et ADMIN, mot de passe ADMIN à demander au SAV). Le variateur n'a plus de réglage à faire. La notice indique que cette liste est une liste par défaut, qui varie selon le type de barrière et les clients, et que certains paramètres ne se modifient pas sans contacter le SAV. Voir aussi la fiche ONE-C pour les autres menus (Modbus, serveur web).",
+        "intro": "Tous les réglages se font dans le menu de la carte ONE-C (profils OP et ADMIN, mot de passe ADMIN : 1981). Le variateur n'a plus de réglage à faire. La notice indique que cette liste est une liste par défaut, qui varie selon le type de barrière et les clients, et que certains paramètres ne se modifient pas sans contacter le SAV. Voir aussi la fiche ONE-C pour les autres menus (Modbus, serveur web).",
         "navigation": [
-          "Menu principal : ESC + ENTER pendant 3 s, choisir le profil OP ou ADMIN (ADMIN : mot de passe à quatre chiffres), puis USER PARAMETERS.",
+          "Menu principal : ESC + ENTER pendant 3 s, choisir le profil OP ou ADMIN (ADMIN : mot de passe à quatre chiffres, 1981), puis USER PARAMETERS.",
           "Modifier une valeur : choisir le paramètre avec les flèches et ENTER (la valeur s'affiche), ENTER à nouveau pour la modifier, régler avec les flèches haut et bas, ENTER pour valider, ESC pour revenir à la liste, ESC pour sortir.",
           "Accès : INFORMATIONS, START/STOP PLC, USER PARAMETERS, IP CONFIG, DOWNLOAD / UPLOAD PLC PROG en OP et ADMIN ; ERASE PLC PROG, ERASE PLC RETAIN, ERASE USERPARAM, LOCATED VARS et REBOOT en ADMIN seulement."
         ],
@@ -56241,7 +56244,7 @@ const MARQUES = [
         }
       ],
       "parametres": {
-        "intro": "Carte de commande ONE-C (automate programmable embarqué, LCD 4 × 20, touches ESC / ▼ / ▲ / ENTER). Deux profils : OP (sans mot de passe) et ADMIN (mot de passe à quatre chiffres, à demander au SAV). Les paramètres grisés dans la notice ne doivent pas être modifiés sans contacter le SAV. La liste dépend du type de barrière et des clients.",
+        "intro": "Carte de commande ONE-C (automate programmable embarqué, LCD 4 × 20, touches ESC / ▼ / ▲ / ENTER). Deux profils : OP (sans mot de passe) et ADMIN (mot de passe à quatre chiffres : 1981). Les paramètres grisés dans la notice ne doivent pas être modifiés sans contacter le SAV. La liste dépend du type de barrière et des clients.",
         "navigation": [
           "Menu principal : ESC + ENTER maintenus 3 s → choix du profil OP / ADMIN → PLC MENU.",
           "ESC maintenu 2 s : paramètres avancés. ENTER maintenu 2 s : état des entrées / sorties. ▲ / ▼ : commande locale d'ouverture / fermeture (depuis les écrans « Informations » et « Inputs-Outputs »).",
