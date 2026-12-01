@@ -125,6 +125,12 @@ const NOTICES = {
    "u": "https://www.rogertechnology.it/en/solutions/categorie/control-units/digital-controller-brushless/series-edge/edge1box"
   }
  ],
+ "v2-hyperfor4000": [
+  {
+   "t": "Manuel HYPERFOR 4000-I (ZIS393, éd. 01/02/2023)",
+   "u": "https://download.ableautomation.com/manual/v2/HYPERFOR%204000-I"
+  }
+ ],
  "v2-forteco2500": [
   {
    "t": "Manuel FORTECO 2500 (ZIS327, éd. 20/03/2022)",
@@ -196,7 +202,7 @@ const CHANGELOG = [
     "Nouvelle fiche V2 HYPERFOR 4000-I, rangée sous AFCA / ABLE V2 : bornier complet (carte supérieure S1 à S9, H1 à H8, E1 à E5, T1-T2 ; carte inférieure moteur, relais REL1 / REL2 / REL3, clignotant), LED, erreurs ERR1 à ERR12 avec la marche à suivre, INIT et HALT",
     "Tous les paramètres du menu PRG avec valeurs usine (MODE, DIR, vitesses VEL / VEL.R, rampes, frein, ING1 à ING3, FOT1 / FOT2, COS1 / COS2, relais), auto-apprentissage de la course, compteur de cycles, homme mort d'urgence",
     "Côté mécanique : réglage du limiteur de couple, déblocage, distance pignon / crémaillère, fins de course. Notice française en PDF (32 pages sur 228) et 4 schémas",
-    "Cette fiche reprend les paramètres de CETTE notice (ZIS393, 2023) : ils diffèrent de la fiche HEAVY1 pour porte sectionnelle"
+    "Lien vers la notice sur le site du fabricant (réseau nécessaire). Cette fiche reprend les paramètres de CETTE notice (ZIS393, 2023) : ils diffèrent de la fiche HEAVY1 pour porte sectionnelle"
   ], docs: ["V2 HYPERFOR 4000-I (ZIS393, 01/02/2023)"] },
   { v: "3.00", date: "2026-11-27", titre: "Simulateur d'horloge Theben (top2 et top3 BLE RC)", items: [
     "Nouveau : simulateur des horloges Theben TR 641 / 642 / 644 top2 (et RC) et top3 BLE RC, dans Formation. L'appareil de la photo avec ses 4 touches (MENU, ◀, ▶, OK) et son écran à segments, orange pour la top2, bleu pour la top3",
