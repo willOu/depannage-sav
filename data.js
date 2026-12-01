@@ -192,6 +192,12 @@ const NOTICES = {
 };
 
 const CHANGELOG = [
+  { v: "3.01", date: "2026-12-01", titre: "V2 HYPERFOR 4000-I (coulissant 4 000 kg, armoire HEAVY1)", items: [
+    "Nouvelle fiche V2 HYPERFOR 4000-I, rangée sous AFCA / ABLE V2 : bornier complet (carte supérieure S1 à S9, H1 à H8, E1 à E5, T1-T2 ; carte inférieure moteur, relais REL1 / REL2 / REL3, clignotant), LED, erreurs ERR1 à ERR12 avec la marche à suivre, INIT et HALT",
+    "Tous les paramètres du menu PRG avec valeurs usine (MODE, DIR, vitesses VEL / VEL.R, rampes, frein, ING1 à ING3, FOT1 / FOT2, COS1 / COS2, relais), auto-apprentissage de la course, compteur de cycles, homme mort d'urgence",
+    "Côté mécanique : réglage du limiteur de couple, déblocage, distance pignon / crémaillère, fins de course. Notice française en PDF (32 pages sur 228) et 4 schémas",
+    "Cette fiche reprend les paramètres de CETTE notice (ZIS393, 2023) : ils diffèrent de la fiche HEAVY1 pour porte sectionnelle"
+  ], docs: ["V2 HYPERFOR 4000-I (ZIS393, 01/02/2023)"] },
   { v: "3.00", date: "2026-11-27", titre: "Simulateur d'horloge Theben (top2 et top3 BLE RC)", items: [
     "Nouveau : simulateur des horloges Theben TR 641 / 642 / 644 top2 (et RC) et top3 BLE RC, dans Formation. L'appareil de la photo avec ses 4 touches (MENU, ◀, ▶, OK) et son écran à segments, orange pour la top2, bleu pour la top3",
     "Menus d'après les notices : PROGRAMME (standard P0, programmes spéciaux P1 à P16 avec plages de dates, impulsion, cycle, vérifier / modifier / effacer), SIMULATION, HEURE/DATE, MANUEL (permanent, manuel, temporisation, vacances, programme spécial), OPTIONS (astro, entrée externe, compteur d'heures, langue, PIN, rétroéclairage, réglages d'usine), mise en service",
@@ -25264,6 +25270,1202 @@ const MARQUES = [
           ]
         }
       },
+        {
+          "id": "v2-hyperfor4000",
+          "nom": "HYPERFOR 4000-I (HEAVY1)",
+          "modeles": "V2 HYPERFOR 4000-I — moteur coulissant triphasé 230 V à onduleur, irréversible, portails jusqu'à 4 000 kg, armoire HEAVY1 intégrée, afficheur graphique 122×32",
+          "type": "Portail coulissant 4 000 kg — armoire HEAVY1 à onduleur, menus multilingues, auto-apprentissage de la course, fins de course magnétiques",
+          "source": "Manuel V2 HYPERFOR 4000-I (ZIS393, 01/02/2023) — partie française, p. 66-96 de la notice",
+          "codes": [
+            {
+              "code": "POWER LOGIC",
+              "type": "led",
+              "titre": "LED alimentation de la logique",
+              "action": "Éteinte : la partie logique n'est pas alimentée. Contrôler le fusible F1 (T320mA)."
+            },
+            {
+              "code": "POWER MOTOR",
+              "type": "led",
+              "titre": "LED alimentation de l'onduleur",
+              "action": "Éteinte : l'onduleur qui pilote le moteur n'est pas alimenté. Contrôler le fusible F2 (F10A)."
+            },
+            {
+              "code": "OK (verte)",
+              "type": "led",
+              "titre": "État de l'onduleur",
+              "action": "Clignote : l'onduleur est en attente. Allumée fixe : le moteur est en mouvement."
+            },
+            {
+              "code": "ATTENTION (jaune)",
+              "type": "led",
+              "titre": "Chargement de l'onduleur / STOP d'urgence",
+              "action": "Clignote : l'onduleur est en phase de chargement, le portail ne bouge pas ; la manœuvre peut commencer quand la LED s'éteint. Allumée fixe : STOP d'urgence actif, désactiver le bouton de STOP entre T1 et T2. Sans interrupteur de STOP, ces deux bornes doivent être pontées."
+            },
+            {
+              "code": "ERROR (rouge)",
+              "type": "led",
+              "titre": "Défaut de l'onduleur",
+              "action": "Allumée fixe : avarie de l'onduleur détectée. La notice prévoit d'envoyer l'armoire en réparation."
+            },
+            {
+              "code": "OVERLOAD",
+              "type": "led",
+              "titre": "Surcharge de l'alimentation 24 V~ des accessoires",
+              "action": "Allumée : extraire le bornier H1 à H8, la LED doit s'éteindre ; éliminer la cause de la surcharge (bornes E1-E3), ré-enficher le bornier et vérifier que la LED ne se rallume pas."
+            },
+            {
+              "code": "i1 i2 i3 f1 f2 c1 c2",
+              "type": "afficheur",
+              "titre": "Tableau de commande (en veille)",
+              "action": "État des entrées : i1 / i2 / i3 = ING1 / ING2 / ING3, f1 / f2 = photocellules 1 / 2, c1 / c2 = barres palpeuses 1 / 2. Le rond sous chaque nom donne l'état du contact. En haut : message d'état (ex. ATTENTE), barre de position du portail, rond de gauche = fin de course de fermeture, rond de droite = fin de course d'ouverture. À la mise sous tension l'afficheur donne le firmware de l'armoire, celui de l'onduleur, le numéro de série et la langue (anglais par défaut)."
+            },
+            {
+              "code": "Pré-clignotement prolongé",
+              "type": "symptome",
+              "titre": "Le clignotant s'allume mais le portail tarde à s'ouvrir",
+              "action": "Le décompte de cycles programmé pour l'entretien (Service) est échu. Aller dans le menu CNT et reprogrammer Service."
+            },
+            {
+              "code": "ERR1",
+              "type": "erreur",
+              "titre": "Erreur logiciel",
+              "action": "Envoyer l'armoire en réparation."
+            },
+            {
+              "code": "ERR2",
+              "type": "erreur",
+              "titre": "Défaut onduleur",
+              "action": "Vérifier que le moteur est correctement raccordé (U1, U2, U3). Si l'erreur persiste, envoyer l'armoire en réparation."
+            },
+            {
+              "code": "ERR3",
+              "type": "erreur",
+              "titre": "Test des photocellules échoué",
+              "action": "1. Vérifier l'absence d'obstacle entre les photocellules. 2. Vérifier que les photocellules activées dans le menu sont réellement installées et fonctionnent. 3. Avec des photocellules de type 2, FOT2 doit être sur CFCH. 4. Si l'erreur persiste, augmenter le temps du test (paramètre FT.TE). Pour le test, l'alimentation des émetteurs doit être sur E5-E3 (24 V~) ou via REL1 / REL2 réglé sur TEST (12 Vcc)."
+            },
+            {
+              "code": "ERR4",
+              "type": "erreur",
+              "titre": "Erreur de fin de course",
+              "action": "Vérifier que les fins de course sont branchées correctement (H1 / H2, NF) et que les switchs s'activent avec le mouvement du portail. Contrôler l'étrier sur la crémaillère (il doit agir sur le ressort du fin de course du moteur)."
+            },
+            {
+              "code": "ERR5",
+              "type": "erreur",
+              "titre": "Test des barres palpeuses échoué",
+              "action": "1. Vérifier que les barres activées dans le menu sont réellement installées et fonctionnent. 2. Vérifier que l'armoire de commande des barres palpeuses est correctement branchée et fonctionne."
+            },
+            {
+              "code": "ERR6",
+              "type": "erreur",
+              "titre": "Erreur de communication avec l'onduleur",
+              "action": "Si l'erreur persiste, envoyer l'armoire en réparation."
+            },
+            {
+              "code": "ERR9",
+              "type": "erreur",
+              "titre": "Accès aux menus de programmation verrouillé par CL1+",
+              "action": "Insérer dans le connecteur ADI le module CL1+ avec lequel la programmation a été verrouillée : l'armoire entre automatiquement dans le menu PRG."
+            },
+            {
+              "code": "ERR10",
+              "type": "erreur",
+              "titre": "Test des dispositifs de sécurité de l'interface ADI échoué",
+              "action": "Vérifier que le module ADI est connecté, puis que les dispositifs de sécurité branchés sur l'interface ADI sont correctement raccordés et fonctionnent."
+            },
+            {
+              "code": "ERR12",
+              "type": "erreur",
+              "titre": "Surchauffe de l'onduleur",
+              "action": "Le mouvement du moteur a été interrompu par la surchauffe de l'onduleur ; le message se répète à chaque commande de start tant que l'onduleur n'est pas refroidi. Attendre le refroidissement (cycles trop intensifs, ventilation, température ambiante)."
+            },
+            {
+              "code": "INIT",
+              "type": "afficheur",
+              "titre": "Onduleur en charge",
+              "action": "Attendre que le message s'éteigne avant de démarrer le moteur."
+            },
+            {
+              "code": "HALT",
+              "type": "afficheur",
+              "titre": "STOP d'urgence actif",
+              "action": "Désactiver le bouton de STOP entre T1 et T2. Sans interrupteur, les deux bornes doivent être pontées."
+            }
+          ],
+          "parametres": {
+            "intro": "Menu PRG : liste de paramètres sur afficheur graphique, le dernier est FINE (enregistre et sort). Sans appui pendant 1 minute, l'armoire sort sans enregistrer. Valeurs usine = colonne DEFAULT de la notice. Les menus s'affichent dans la langue choisie (anglais par défaut).",
+            "navigation": [
+              "Hors menu : les touches ▲ et ▼ pilotent le moteur en homme mort (▲ ouvre, ▼ ferme) sans tenir compte des sécurités (sauf STOP d'urgence).",
+              "Maintenir OK jusqu'au menu voulu (PRG, CNT, SET, DEF), relâcher : le premier élément ou les options s'affichent.",
+              "▼ : élément suivant ; ▲ : élément précédent ; OK : modifier la valeur (les flèches se déplacent sur la valeur), choisir avec ▲ / ▼, OK pour confirmer.",
+              "Maintenir ▲ ou ▼ fait défiler vite jusqu'à FINE. Pour ne pas perdre la configuration il faut sortir par FINE."
+            ],
+            "groupes": [
+              {
+                "nom": "Mode, sens, piéton, préavis",
+                "items": [
+                  {
+                    "code": "MODE",
+                    "def": "STAN",
+                    "titre": "Mode de fonctionnement",
+                    "valeurs": [
+                      [
+                        "STAN",
+                        "Standard : une impulsion ouvre complètement"
+                      ],
+                      [
+                        "PRES",
+                        "Homme mort : commande maintenue pendant tout le mouvement ; START ouvre et ferme alternativement"
+                      ],
+                      [
+                        "S.PRE",
+                        "Mixte : ouverture par impulsion, fermeture en homme mort"
+                      ],
+                      [
+                        "OROL",
+                        "Horloge : le décompte de pause est suspendu tant que le contact d'une entrée START / ST.PE / APRE reste fermé (fermeture automatique CH.AU obligatoire)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "DIR",
+                    "def": "DX",
+                    "titre": "Sens d'ouverture vu de l'intérieur",
+                    "valeurs": [
+                      [
+                        "DX",
+                        "Le portail ouvre vers la droite"
+                      ],
+                      [
+                        "SX",
+                        "Le portail ouvre vers la gauche"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "P.APP",
+                    "def": "50%",
+                    "titre": "Ouverture partielle",
+                    "valeurs": [
+                      [
+                        "0 – 100%",
+                        "Pourcentage de la course (apprentissage de la course nécessaire)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "T.PRE",
+                    "def": "1.0\"",
+                    "titre": "Temps de pré-clignotement à l'ouverture",
+                    "valeurs": [
+                      [
+                        "0.5\" – 10.0\"",
+                        "Clignotant avant chaque ouverture"
+                      ],
+                      [
+                        "NO",
+                        "Fonction désactivée"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "T.PCH",
+                    "def": "NO",
+                    "titre": "Temps de pré-clignotement à la fermeture",
+                    "valeurs": [
+                      [
+                        "0.5\" – 10.0\"",
+                        "Préavis spécifique avant la fermeture"
+                      ],
+                      [
+                        "NO",
+                        "Égal à T.PRE"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "nom": "Moteur, vitesse, rampes, frein",
+                "items": [
+                  {
+                    "code": "POT",
+                    "def": "100",
+                    "titre": "Puissance du moteur",
+                    "valeurs": [
+                      [
+                        "30 – 100%",
+                        "Puissance fournie pendant la course à vitesse normale"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "VEL",
+                    "def": "50",
+                    "titre": "Vitesse normale",
+                    "valeurs": [
+                      [
+                        "5 – 99 Hz",
+                        "Fréquence de l'onduleur pendant la course normale"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "VEL.R",
+                    "def": "25",
+                    "titre": "Vitesse réduite (ralentissement)",
+                    "valeurs": [
+                      [
+                        "5 – 99 Hz",
+                        "Vitesse atteinte à la fin de course pendant le ralentissement"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "SPUN",
+                    "def": "0",
+                    "titre": "Surtension au démarrage",
+                    "valeurs": [
+                      [
+                        "0 – 30%",
+                        "Puissance ajoutée pendant l'accélération pour un démarrage plus vif"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "ACCEL",
+                    "def": "2",
+                    "titre": "Rampe d'accélération",
+                    "valeurs": [
+                      [
+                        "0 – 6",
+                        "0 = rampe courte (accélération maximale), 6 = rampe longue"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "DECEL",
+                    "def": "2",
+                    "titre": "Rampe de décélération",
+                    "valeurs": [
+                      [
+                        "0 – 6",
+                        "Durée de la rampe qui ramène la vitesse à zéro après la fin de course"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "FRENO",
+                    "def": "4",
+                    "titre": "Intensité du frein",
+                    "valeurs": [
+                      [
+                        "0 – 10",
+                        "Freinage envoyé sur les phases du moteur quand la vitesse arrive à zéro"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "RAL.A",
+                    "def": "10%",
+                    "titre": "Course ralentie à l'ouverture",
+                    "valeurs": [
+                      [
+                        "0 – 50%",
+                        "Part finale de la course parcourue à vitesse réduite (apprentissage nécessaire)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "RAL.C",
+                    "def": "10%",
+                    "titre": "Course ralentie à la fermeture",
+                    "valeurs": [
+                      [
+                        "0 – 50%",
+                        "Part finale de la course parcourue à vitesse réduite (apprentissage nécessaire)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "VEL.M",
+                    "def": "30",
+                    "titre": "Vitesse en mouvement manuel",
+                    "valeurs": [
+                      [
+                        "5 – 99 Hz",
+                        "Vitesse en homme mort avec les touches ▲ / ▼ de l'armoire"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "nom": "Comportement des commandes",
+                "items": [
+                  {
+                    "code": "ST.AP",
+                    "def": "PAUS",
+                    "titre": "Start pendant l'ouverture",
+                    "valeurs": [
+                      [
+                        "PAUS",
+                        "Le portail s'arrête et se met en pause"
+                      ],
+                      [
+                        "CHIU",
+                        "Le portail commence immédiatement à se refermer"
+                      ],
+                      [
+                        "NO",
+                        "Le portail continue à s'ouvrir (commande ignorée)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "ST.CH",
+                    "def": "STOP",
+                    "titre": "Start pendant la fermeture",
+                    "valeurs": [
+                      [
+                        "STOP",
+                        "Le portail s'arrête, cycle considéré comme terminé"
+                      ],
+                      [
+                        "APRE",
+                        "Le portail se rouvre"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "ST.PA",
+                    "def": "CHIU",
+                    "titre": "Start pendant la pause",
+                    "valeurs": [
+                      [
+                        "CHIU",
+                        "Le portail commence à se refermer"
+                      ],
+                      [
+                        "NO",
+                        "Commande ignorée"
+                      ],
+                      [
+                        "PAUS",
+                        "Le temps de pause est rechargé"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "SP.AP",
+                    "def": "PAUS",
+                    "titre": "Start piéton pendant l'ouverture partielle",
+                    "valeurs": [
+                      [
+                        "PAUS",
+                        "Le portail s'arrête et entre en pause"
+                      ],
+                      [
+                        "CHIU",
+                        "Le portail commence à se refermer"
+                      ],
+                      [
+                        "NO",
+                        "Le portail continue à s'ouvrir (commande ignorée)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "CH.AU",
+                    "def": "NO",
+                    "titre": "Temps de pause avant fermeture automatique",
+                    "valeurs": [
+                      [
+                        "0.5\" – 20'",
+                        "Fermeture automatique après ce temps"
+                      ],
+                      [
+                        "NO",
+                        "Désactivée"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "CH.TR",
+                    "def": "NO",
+                    "titre": "Temps de pause après passage",
+                    "valeurs": [
+                      [
+                        "0.5\" – 20'",
+                        "Pause rechargée avec cette valeur après passage devant les photocellules (inférieure à CH.AU pour refermer plus vite)"
+                      ],
+                      [
+                        "NO",
+                        "Désactivé"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "PA.TR",
+                    "def": "NO",
+                    "titre": "Pause après passage",
+                    "valeurs": [
+                      [
+                        "SI",
+                        "Le portail s'arrête après le passage devant les photocellules"
+                      ],
+                      [
+                        "NO",
+                        "Désactivé"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "STOP",
+                    "def": "PROS",
+                    "titre": "Fonction de la commande d'arrêt",
+                    "valeurs": [
+                      [
+                        "PROS",
+                        "Arrête, puis repart dans la même direction"
+                      ],
+                      [
+                        "INVE",
+                        "Arrête, puis repart dans la direction opposée"
+                      ],
+                      [
+                        "CHIU",
+                        "Ferme et verrouille (bloqué fermé tant que le contact STOP est ouvert)"
+                      ],
+                      [
+                        "APRE",
+                        "Ouvre et verrouille (bloqué ouvert tant que le contact STOP est ouvert)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "RX",
+                    "def": "START",
+                    "titre": "Fonction du récepteur radio (MR)",
+                    "valeurs": [
+                      [
+                        "START",
+                        "Canal 1 = START, canal 2 = START PARTIEL"
+                      ],
+                      [
+                        "APCH",
+                        "Canal 1 = OUVRIR, canal 2 = FERMER"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "nom": "Entrées S1 à S3",
+                "items": [
+                  {
+                    "code": "ING1",
+                    "def": "START",
+                    "titre": "Entrée 1 (S1)",
+                    "valeurs": [
+                      [
+                        "START",
+                        "Active le cycle (contact NO)"
+                      ],
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "CHIU",
+                        "Ferme toujours (NO)"
+                      ],
+                      [
+                        "APRE",
+                        "Ouvre toujours (NO)"
+                      ],
+                      [
+                        "STOP",
+                        "Stop (contact NF)"
+                      ],
+                      [
+                        "ST.PE",
+                        "Ouverture partielle (NO)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "ING2",
+                    "def": "ST.PE",
+                    "titre": "Entrée 2 (S2)",
+                    "valeurs": [
+                      [
+                        "ST.PE",
+                        "Ouverture partielle (NO)"
+                      ],
+                      [
+                        "START",
+                        "Active le cycle (NO)"
+                      ],
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "CHIU",
+                        "Ferme toujours (NO)"
+                      ],
+                      [
+                        "APRE",
+                        "Ouvre toujours (NO)"
+                      ],
+                      [
+                        "STOP",
+                        "Stop (contact NF)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "ING3",
+                    "def": "NO",
+                    "titre": "Entrée 3 (S3)",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "PRES",
+                        "Force le mode homme mort (NO)"
+                      ],
+                      [
+                        "STOP",
+                        "Stop (contact NF)"
+                      ],
+                      [
+                        "ST.PE",
+                        "Ouverture partielle (NO)"
+                      ],
+                      [
+                        "START",
+                        "Active le cycle (NO)"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "nom": "Sécurités",
+                "items": [
+                  {
+                    "code": "FOT1",
+                    "def": "NO",
+                    "titre": "Photocellule 1 (S5)",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "APCH",
+                        "Active à l'ouverture et à la fermeture"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "FOT2",
+                    "def": "CFCH",
+                    "titre": "Photocellule 2 (S6)",
+                    "valeurs": [
+                      [
+                        "CFCH",
+                        "Active à la fermeture et portail fermé"
+                      ],
+                      [
+                        "CH",
+                        "Active seulement à la fermeture"
+                      ],
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "FT.TE",
+                    "def": "NO",
+                    "titre": "Test des photocellules",
+                    "valeurs": [
+                      [
+                        "0.1\" – 2.0\"",
+                        "Durée maximale du test avant chaque mouvement"
+                      ],
+                      [
+                        "NO",
+                        "Pas de test"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "COS1",
+                    "def": "NO",
+                    "titre": "Barre palpeuse 1 (S7)",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "APCH",
+                        "Active à l'ouverture et à la fermeture (à l'ouverture le portail inverse 2,5 s ; à la fermeture il s'arrête)"
+                      ],
+                      [
+                        "AP",
+                        "Active seulement à l'ouverture (inversion 2,5 s)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "COS2",
+                    "def": "NO",
+                    "titre": "Barre palpeuse 2 (S8)",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "APCH",
+                        "Active à la fermeture et à l'ouverture"
+                      ],
+                      [
+                        "CH",
+                        "Active à la fermeture"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "CO.TE",
+                    "def": "NO",
+                    "titre": "Type de barre palpeuse et test",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Mécanique (contact NF), aucun test"
+                      ],
+                      [
+                        "RESI",
+                        "Caoutchouc conducteur : 8,2 kΩ attendus, alarme si impédance basse ou haute"
+                      ],
+                      [
+                        "FOTO",
+                        "Optique avec test fonctionnel avant chaque mouvement"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "CH.OS",
+                    "def": "MAN",
+                    "titre": "Fermeture après obstacle",
+                    "valeurs": [
+                      [
+                        "MAN",
+                        "Manuelle"
+                      ],
+                      [
+                        "AUTO",
+                        "Automatique (si CH.AU est activé)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "I.ADI",
+                    "def": "NO",
+                    "titre": "Interface ADI",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Désactivée"
+                      ],
+                      [
+                        "SI",
+                        "Activée (CL1+, WES-ADI)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "RICH",
+                    "def": "SI",
+                    "titre": "Re-fermeture au démarrage",
+                    "valeurs": [
+                      [
+                        "SI",
+                        "À la mise sous tension l'armoire se prépare à fermer : le premier START commande la fermeture"
+                      ],
+                      [
+                        "NO",
+                        "Désactivé"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "T.ADD",
+                    "def": "1.0\"",
+                    "titre": "Course supplémentaire",
+                    "valeurs": [
+                      [
+                        "0.5\" – 1'",
+                        "Si le portail n'atteint pas le switch de fin de course, il continue ce temps de plus"
+                      ],
+                      [
+                        "NO",
+                        "Le portail termine sa course même si les fins de course n'ont pas été activées"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "nom": "Lumières, clignotant, relais",
+                "items": [
+                  {
+                    "code": "LUCI",
+                    "def": "T.LUC",
+                    "titre": "Lumière de courtoisie",
+                    "valeurs": [
+                      [
+                        "T.LUC",
+                        "Minuteur à partir de la commande (défaut 1.0')"
+                      ],
+                      [
+                        "CICL",
+                        "En mouvement + temporisation"
+                      ],
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "AUX",
+                    "def": "TIM",
+                    "titre": "Canal radio 4 (AUX)",
+                    "valeurs": [
+                      [
+                        "TIM",
+                        "Minuterie lumières (défaut 1.0')"
+                      ],
+                      [
+                        "BIST",
+                        "Lumière bistable"
+                      ],
+                      [
+                        "MONO",
+                        "Lumière monostable"
+                      ],
+                      [
+                        "PRES",
+                        "Force le mode homme mort"
+                      ],
+                      [
+                        "TOUT",
+                        "Bistable + time out"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "SPIA",
+                    "def": "W.L.",
+                    "titre": "Sortie 24 V (H6 / H7)",
+                    "valeurs": [
+                      [
+                        "W.L.",
+                        "Voyant portail ouvert (éteint = fermé, fixe = ouvert, 2 Hz = ouverture, 4 Hz = fermeture)"
+                      ],
+                      [
+                        "FLASH",
+                        "Clignotant 24 Vcc (3 W)"
+                      ],
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "LP.PA",
+                    "def": "NO",
+                    "titre": "Clignotant en pause",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Éteint pendant la pause"
+                      ],
+                      [
+                        "SI",
+                        "Allumé pendant la pause"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "REL1",
+                    "def": "LUCI",
+                    "titre": "Relais 1 (Z3-Z4, 5 A)",
+                    "valeurs": [
+                      [
+                        "LUCI",
+                        "Lumière de courtoisie"
+                      ],
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "CUST",
+                        "Custom"
+                      ],
+                      [
+                        "ATTEN",
+                        "Fermé pendant l'attente de commandes"
+                      ],
+                      [
+                        "OUVER",
+                        "Fermé pendant les tests et l'ouverture"
+                      ],
+                      [
+                        "FERME",
+                        "Fermé pendant la fermeture"
+                      ],
+                      [
+                        "PAUSE",
+                        "Fermé pendant la pause"
+                      ],
+                      [
+                        "ARRET",
+                        "Fermé quand le portail est ouvert et la fermeture automatique désactivée"
+                      ],
+                      [
+                        "TEST",
+                        "Test 12 Vcc des photocellules"
+                      ],
+                      [
+                        "APRE",
+                        "Commande d'ouverture"
+                      ],
+                      [
+                        "SERR",
+                        "Serrure"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "REL2",
+                    "def": "NO",
+                    "titre": "Relais 2 (Z5-Z6, 5 A)",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "CUST",
+                        "Custom"
+                      ],
+                      [
+                        "ATTEN",
+                        "Fermé pendant l'attente de commandes"
+                      ],
+                      [
+                        "OUVER",
+                        "Fermé pendant les tests et l'ouverture"
+                      ],
+                      [
+                        "FERME",
+                        "Fermé pendant la fermeture"
+                      ],
+                      [
+                        "PAUSE",
+                        "Fermé pendant la pause"
+                      ],
+                      [
+                        "ARRET",
+                        "Fermé quand le portail est ouvert et la fermeture automatique désactivée"
+                      ],
+                      [
+                        "TEST",
+                        "Test 12 Vcc des photocellules"
+                      ],
+                      [
+                        "CHIU",
+                        "Commande de fermeture"
+                      ],
+                      [
+                        "SERV",
+                        "Signal de service (entretien)"
+                      ],
+                      [
+                        "LUCI",
+                        "Lumière de courtoisie"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "REL3",
+                    "def": "NO",
+                    "titre": "Relais 3 (B1-B2, 16 A)",
+                    "valeurs": [
+                      [
+                        "NO",
+                        "Aucune fonction"
+                      ],
+                      [
+                        "LUCI",
+                        "Lumière de courtoisie"
+                      ],
+                      [
+                        "MO.NO",
+                        "Indication de mouvement (contact NO)"
+                      ],
+                      [
+                        "MO.NC",
+                        "Indication de mouvement (contact NF)"
+                      ]
+                    ]
+                  },
+                  {
+                    "code": "FINE",
+                    "def": "NO",
+                    "titre": "Sortie du menu de programmation",
+                    "valeurs": [
+                      [
+                        "SI",
+                        "Enregistre et sort du menu : obligatoire pour ne pas perdre les réglages"
+                      ],
+                      [
+                        "NO",
+                        "Ne sort pas"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "bornier": {
+            "groupes": [
+              {
+                "nom": "Alimentation, moteur, sorties (carte inférieure)",
+                "bornes": [
+                  {
+                    "n": "L · N",
+                    "label": "Alimentation réseau 230 V 50 Hz",
+                    "desc": "Par interrupteur magnétothermique différentiel (30 mA maxi, ouverture des contacts 3 mm minimum).",
+                    "t": "alim"
+                  },
+                  {
+                    "n": "G1 · G2",
+                    "label": "Terre",
+                    "desc": "Mise à la terre de l'installation et du moteur.",
+                    "t": "alim"
+                  },
+                  {
+                    "n": "U1 · U2 · U3",
+                    "label": "Moteur triphasé (pré-câblé)",
+                    "desc": "Moteur déjà raccordé d'usine. ERR2 : vérifier ce raccordement.",
+                    "t": "moteur"
+                  },
+                  {
+                    "n": "B1 · B2",
+                    "label": "Relais REL3 (16 A, 230 V)",
+                    "desc": "Défaut NO. Paramètre REL3 : lumière de courtoisie ou indication de mouvement.",
+                    "t": "sortie"
+                  },
+                  {
+                    "n": "Z5 · Z6",
+                    "label": "Relais REL2 (5 A, 230 V)",
+                    "desc": "Défaut NO. Paramètre REL2 (SERV = signal d'entretien).",
+                    "t": "sortie"
+                  },
+                  {
+                    "n": "Z3 · Z4",
+                    "label": "Relais REL1 (5 A, 230 V)",
+                    "desc": "Défaut LUCI (lumière de courtoisie). Paramètre REL1.",
+                    "t": "sortie"
+                  },
+                  {
+                    "n": "Z1 · Z2",
+                    "label": "Clignotant 230 V",
+                    "desc": "40 W maxi, intermittence interne.",
+                    "t": "sortie"
+                  }
+                ]
+              },
+              {
+                "nom": "Commandes et sécurités (carte supérieure)",
+                "bornes": [
+                  {
+                    "n": "A1 · A2",
+                    "label": "Antenne",
+                    "desc": "A1 = blindage, A2 = âme. Antenne externe conseillée pour la portée maximale.",
+                    "t": "autre"
+                  },
+                  {
+                    "n": "S1",
+                    "label": "ING1",
+                    "desc": "Entrée configurable, contact NO. Défaut START.",
+                    "t": "no"
+                  },
+                  {
+                    "n": "S2",
+                    "label": "ING2",
+                    "desc": "Entrée configurable, contact NO. Défaut ST.PE (ouverture partielle).",
+                    "t": "no"
+                  },
+                  {
+                    "n": "S3",
+                    "label": "ING3",
+                    "desc": "Entrée configurable, contact NO. Défaut NO ; PRES = homme mort forcé.",
+                    "t": "no"
+                  },
+                  {
+                    "n": "S4",
+                    "label": "Commun (−)",
+                    "desc": "Commun de ING1 à ING3.",
+                    "t": "autre"
+                  },
+                  {
+                    "n": "S5",
+                    "label": "Photocellule 1 (FOT1)",
+                    "desc": "Contact NF, commun S9. Défaut NO : si rien n'est branché, FOT1 doit rester sur NO.",
+                    "t": "nf"
+                  },
+                  {
+                    "n": "S6",
+                    "label": "Photocellule 2 (FOT2)",
+                    "desc": "Contact NF, commun S9. Défaut CFCH. Si rien n'est branché, régler FOT2 sur NO.",
+                    "t": "nf"
+                  },
+                  {
+                    "n": "S7",
+                    "label": "Barre palpeuse 1 (COS1)",
+                    "desc": "Contact NF, commun S9. Défaut NO. Plusieurs barres : en série (caoutchouc conducteur 8,2 kΩ : en parallèle).",
+                    "t": "nf"
+                  },
+                  {
+                    "n": "S8",
+                    "label": "Barre palpeuse 2 (COS2)",
+                    "desc": "Contact NF, commun S9. Défaut NO. Le même type de barre (CO.TE) pour COS1 et COS2.",
+                    "t": "nf"
+                  },
+                  {
+                    "n": "S9",
+                    "label": "Commun (−)",
+                    "desc": "Commun des photocellules et barres palpeuses.",
+                    "t": "autre"
+                  },
+                  {
+                    "n": "H1",
+                    "label": "Fin de course fermeture",
+                    "desc": "Contact NF, pré-câblé (fin de course magnétique du moteur).",
+                    "t": "moteur"
+                  },
+                  {
+                    "n": "H2",
+                    "label": "Fin de course ouverture",
+                    "desc": "Contact NF, pré-câblé.",
+                    "t": "moteur"
+                  },
+                  {
+                    "n": "H3 · H4",
+                    "label": "Inutilisées",
+                    "desc": "",
+                    "t": "autre"
+                  },
+                  {
+                    "n": "H5",
+                    "label": "Commun (−)",
+                    "desc": "Commun des fins de course.",
+                    "t": "autre"
+                  },
+                  {
+                    "n": "H6",
+                    "label": "Voyant portail ouvert / clignotant 24 Vcc",
+                    "desc": "3 W maxi, selon le paramètre SPIA (défaut W.L. = voyant).",
+                    "t": "sortie"
+                  },
+                  {
+                    "n": "H7",
+                    "label": "Commun voyant / 12 Vcc (−)",
+                    "desc": "Commun du voyant et de l'alimentation 12 Vcc.",
+                    "t": "autre"
+                  },
+                  {
+                    "n": "H8",
+                    "label": "Alimentation 12 Vcc (+)",
+                    "desc": "Pour photocellules 12 Vcc : test via REL1 ou REL2 réglé sur TEST (émetteur entre Z3 et H7, H8 reliée à Z4 pour REL1 ; Z5 / H7, H8 reliée à Z6 pour REL2).",
+                    "t": "alim"
+                  },
+                  {
+                    "n": "E1 · E2",
+                    "label": "Alimentation accessoires 24 V~",
+                    "desc": "Récepteurs des photocellules (E1 = E2). 10 W maxi.",
+                    "t": "alim"
+                  },
+                  {
+                    "n": "E3 · E4",
+                    "label": "Commun alimentation accessoires",
+                    "desc": "E3 = E4.",
+                    "t": "alim"
+                  },
+                  {
+                    "n": "E5",
+                    "label": "Alimentation émetteurs photocellules 24 V~",
+                    "desc": "Pour le test fonctionnel : émetteurs entre E5 et E3.",
+                    "t": "alim"
+                  },
+                  {
+                    "n": "T1 · T2",
+                    "label": "STOP d'urgence",
+                    "desc": "Contact NF, pontées d'usine. Si l'entrée n'est pas utilisée elles doivent rester pontées. Interrupteur de STOP obligatoire pour une sécurité maximale.",
+                    "t": "nf"
+                  }
+                ]
+              }
+            ],
+            "fusibles": "F1 = T320mA (alimentation de la logique), F2 = F10A (onduleur / moteur). Alimentation 230 V 50 Hz, 1 100 W, 5 A à pleine charge, accessoires 24 V~ 10 W maxi, -20 / +55 °C, IP55, moteur 80 kg, vitesse 0,16 à 0,32 m/s, poussée 4 800 N, pignon M6 Z15, utilisation 50 %.",
+            "notes": [
+              "Câbles : alimentation 3G×1,5 mm² (3G×2,5 mm² de 20 à 30 m), photocellules TX 2×0,5 et RX 4×0,5 mm², sélecteur à clé 2×0,5 mm², feu 2×1,5 mm², antenne RG174.",
+              "Un STOP d'urgence NF entre T1 et T2 est obligatoire pour la sécurité maximale ; sans interrupteur, laisser le pont. Couper l'alimentation avant toute intervention.",
+              "Cycle d'ouverture en 5 phases : rampe d'accélération (ACCEL), course à vitesse normale (VEL), ralentissement (RAL.A / RAL.C puis VEL.R), rampe de décélération (DECEL), freinage (FRENO). Vitesse minimale 5 Hz.",
+              "Crémaillère à 1 ou 2 mm au-dessus du pignon sur toute la longueur ; moteur de niveau et parallèle au portail ; au moins 5 mm entre le portail et le moteur. Fins de course : l'étrier doit agir sur le ressort du fin de course du moteur (cote 3 mm maxi).",
+              "Limiteur de couple : ouvrir la porte arrière, retirer la vis L, dévisser la bague K (filetage à gauche, clé de 19), puis agir sur l'écrou autobloquant M (clé de 27) : un demi-tour à visser = plus de couple, à dévisser = moins. Revisser la bague K jusqu'à la butée (ne pas dépasser : le moteur se bloque), puis la vis L.",
+              "Déblocage en cas de coupure : ouvrir le volet arrière, dévisser la bague K (sens inverse des aiguilles d'une montre, filetage à gauche, clé de 19) jusqu'au déblocage du pignon. Rétablir : revisser K jusqu'à la vis L, fermer le volet.",
+              "Photocellules en 24 V~ : récepteurs E1-E3, émetteurs E5-E3 (obligatoire pour le test) ; en 12 Vcc le test passe par REL1 ou REL2 réglé sur TEST."
+            ]
+          },
+          "apprentissage": {
+            "avant": [
+              "Moteur de niveau, crémaillère à 1-2 mm du pignon, fins de course posés, STOP d'urgence T1-T2 fermé ou ponté.",
+              "L'apprentissage de la course est nécessaire pour tous les paramètres exprimés en pourcentage de course (P.APP, RAL.A, RAL.C).",
+              "Option : valeurs usine : maintenir OK jusqu'à DEF, relâcher, choisir « Charge defaut », OK, puis « Oui », OK. Efface tous les réglages personnalisés."
+            ],
+            "etapes": [
+              "Maintenir OK jusqu'à ce que l'afficheur indique SET, relâcher : « Apprentissage » / « Quitter » s'affichent.",
+              "Choisir Apprentissage avec ▲ / ▼, OK.",
+              "Appuyer sur ▲ : le portail ouvre jusqu'à la fin de course.",
+              "Appuyer sur ▼ : le portail ferme jusqu'à la fin de course.",
+              "Appuyer sur OK pour mémoriser la course et sortir. Une intervention de sécurité arrête l'apprentissage : il faut le reprendre depuis le début."
+            ],
+            "apres": [
+              "Menu CNT : Total (cycles d'ouverture, non remis à zéro) et Service (compteur dégressif, pas de 250 cycles). À 0 : relais REL2 fermé (voyant si REL2 = SERV) ou pré-clignotement supplémentaire de 5 s avant chaque ouverture ; programmer un nouveau nombre pour couper le signal (0 désactive la fonction).",
+              "Mouvement manuel (touches ▲ / ▼, sécurités ignorées sauf STOP d'urgence, vitesse VEL.M) : l'afficheur donne tension, courant moteur et température de l'onduleur (exemple « Inv: 298V 0.0A 28 C »).",
+              "Homme mort d'urgence : 3 commandes START d'au moins 1 s séparées d'au moins 1 s ; la 4e déplace le portail tant qu'elle est maintenue ; la fonction s'éteint après 10 s d'inactivité. Le dispositif de sécurité en défaut est ignoré pendant ce mouvement.",
+              "Homme mort forcé : ING3 = PRES ou canal radio 4 (AUX = PRES).",
+              "Essai selon EN 12445 / EN 12453 (forces d'impact 1 400 N dynamique, 400 N puis 150 N statique) ; entretien conseillé tous les six mois, résultats notés dans le registre d'entretien du portail."
+            ]
+          }
+        },
           {
           "id": "v2-pd19",
           "nom": "AYROS / FORTECO 1200-2200 (PD19)",

@@ -411,6 +411,12 @@
       S("v2-ev-ayros24-1", "Vue éclatée Ayros 24 V", 1, "Éclaté des pièces détachées Ayros 24 V (fichier « Vue éclatée Ayros 24V »)."),
       S("v2-ev-ayros24-2", "Vue éclatée Ayros 24 V : nomenclature", 2, "Codes pièces par modèle.")
     ],
+    "v2-hyperfor4000": [
+      S("v2-hyperfor-p74", "Branchements électriques", 74, "Carte supérieure (S1 à S9, H1 à H8, E1 à E5, T1-T2) et carte inférieure (moteur, REL1 à REL3, clignotant, alimentation), LED et fusibles F1 / F2."),
+      S("v2-hyperfor-p75", "Implantation de l'armoire", 75, "Vue de l'armoire : bornes, afficheur, touches, fusibles."),
+      S("v2-hyperfor-p69", "Fondation et positionnement du moteur", 69, "Dimensions du trou de fondation, plaque d'ancrage et réglage des 4 goujons."),
+      S("v2-hyperfor-p71", "Fins de course et limiteur de couple", 71, "Étrier de fin de course, réglage du couple (bague K, vis L, écrou M).")
+    ],
     "v2-heavy1": [
       S("v2-heavy1-p58", "Branchements électriques HEAVY1", 58, "Branchements de la carte supérieure et de la carte inférieure : bornes, moteur, frein, sorties, alimentation. Notice ZIS354 (fichier ZIS355)."),
       S("v2-heavy1-p59", "Implantation des cartes HEAVY1", 59, "Vue de la carte logique, de la carte puissance et de la façade.")

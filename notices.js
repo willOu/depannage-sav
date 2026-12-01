@@ -547,6 +547,16 @@ window.NOTICES_PDF = {
 "m": 0
 }
 ],
+"v2-hyperfor4000": [
+{
+"f": "notices/hyperfor-4000-i-zis393-01-02-2023.pdf",
+"t": "Manuel V2 HYPERFOR 4000-I (FR)",
+"p": 32,
+"pt": 228,
+"ko": 2398,
+"m": 0
+}
+],
 "v2-heavy1": [
 {
 "f": "notices/heavy1-pr-1-2-zis355-20220518.pdf",
