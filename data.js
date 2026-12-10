@@ -198,6 +198,10 @@ const NOTICES = {
 };
 
 const CHANGELOG = [
+  { v: "3.02", date: "2026-12-10", titre: "Theben : onglet « Prog. jour férié »", items: [
+    "Nouvel onglet « Prog. jour férié » sur les horloges Theben TR 64x top2 et top3 BLE RC : explique comment utiliser le programme spécial P16 (arrêt permanent) et affiche à l'écran le tableau des 13 jours fériés à programmer (dates fixes chaque année et règle de Pâques), sans PDF à télécharger",
+    "Marche à suivre pas à pas : MENU › PROGRAMME › canal › PROGRAMME SPÉCIAL › P16 › nouvelle date, à refaire pour chaque canal concerné"
+  ], docs: ["Tableau des jours fériés (fourni par le SAV)"] },
   { v: "3.01.1", date: "2026-12-01", titre: "LBA ONE-C : code ADMIN 1981", items: [
     "Le mot de passe du profil ADMIN de la carte ONE-C (paramètres administrateur) est noté sur les deux fiches LBA concernées : 1981 (il était indiqué « à demander au SAV »)"
   ] },

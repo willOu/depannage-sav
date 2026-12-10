@@ -4981,8 +4981,8 @@
     }
   ];
   window.ACCESSOIRES = ACCESSOIRES;
-  const TABS = [["info", "Infos"], ["racc", "Raccord."], ["inst", "Installation"], ["sch", "Schéma"], ["notes", "Notes"], ["ntc", "Notice"], ["pdf", "Notice PDF"]];
-  const has = (a, t) => t === "info" ? true : t === "sch" ? hasSchema(a.id) : t === "ntc" ? !!a.notice : t === "pdf" ? !!(window.hasPdf && hasPdf(a.id)) : t === "racc" ? a.raccordement && a.raccordement.length : t === "inst" ? a.installation && a.installation.length : (a.notes && a.notes.length) || (a.codes && a.codes.length);
+  const TABS = [["info", "Infos"], ["racc", "Raccord."], ["inst", "Installation"], ["sch", "Schéma"], ["notes", "Notes"], ["ntc", "Notice"], ["pdf", "Notice PDF"], ["feries", "Prog. jour férié"]];
+  const has = (a, t) => t === "info" ? true : t === "feries" ? /^theben-tr64x-top[23]$/.test(a.id) : t === "sch" ? hasSchema(a.id) : t === "ntc" ? !!a.notice : t === "pdf" ? !!(window.hasPdf && hasPdf(a.id)) : t === "racc" ? a.raccordement && a.raccordement.length : t === "inst" ? a.installation && a.installation.length : (a.notes && a.notes.length) || (a.codes && a.codes.length);
   const rowAcc = a => `<button class="row" onclick="go('#/a/${a.id}')"><span class="badge" style="--c:${a.couleur}">${esc(a.marque)}</span><b>${esc(a.nom)}</b> <span class="p">${esc(a.categorie)}</span><small>${esc(a.modeles)}</small></button>`;
 
   window.accList = function (q) {
@@ -5099,6 +5099,30 @@
     const n = a.notice, k = a.id + "#notice";
     return `<p class="note"><b>Notice complète</b> : ${esc(n.ref)}</p>` + n.blocs.map(b => `<h2>${esc(b.h)}</h2>` + (b.l ? `<table>` + b.l.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("") + `</table>` : `<div class="note"><ol class="plain" style="padding-left:20px;margin:0">${b.p.map(x => `<li style="margin:6px 0">${esc(x)}</li>`).join("")}</ol></div>`)).join("") + `<p class="note">${esc(n.pied)}</p><h2>Pages d'origine</h2>` + schemaPane(k);
   };
+  /* Onglet « Prog. jour férié » (Theben) : tableau des jours fériés à programmer dans P16, affiché à l'écran */
+  const JF = [
+    [1, "fix", "01.01", "Jour de l'An", "02.01"], [2, "pq", 0, "Dimanche de Pâques", 1], [3, "pq", 1, "Lundi de Pâques", 2],
+    [4, "fix", "01.05", "Fête du travail", "02.05"], [5, "fix", "08.05", "Victoire 1945", "09.05"], [6, "pq", 39, "Ascension", 40],
+    [7, "pq", 49, "Dimanche de Pentecôte", 50], [8, "pq", 50, "Lundi de Pentecôte", 51], [9, "fix", "14.07", "Fête Nationale", "15.07"],
+    [10, "fix", "15.08", "Assomption", "16.08"], [11, "fix", "01.11", "Toussaint", "02.11"], [12, "fix", "11.11", "Armistice 1918", "12.11"], [13, "fix", "25.12", "Noël", "26.12"]
+  ];
+  const feriesPane = () => {
+    const d = (r, x) => r[1] === "fix" ? x : `${x} jour${x > 1 ? "s" : ""} après le dimanche de Pâques`;
+    return `<div class="note"><b>Pourquoi P16 ?</b> Le programme spécial <b>P16</b> est un <b>arrêt permanent</b> : sur les dates qu'on y inscrit, la sortie reste à l'arrêt, quel que soit l'horaire du programme standard P0. Il suffit d'y entrer les jours fériés, une fois pour toutes (ils reviennent chaque année).</div>
+    <h2>Marche à suivre</h2><div class="note"><ol class="plain" style="padding-left:20px;margin:0">
+      <li style="margin:6px 0">Appuyer sur <b>MENU</b>, aller dans <b>PROGRAMME</b>, choisir le <b>canal</b> concerné (C1, C2…).</li>
+      <li style="margin:6px 0">Choisir <b>PROGRAMME SPÉCIAL</b>, puis <b>P16</b>.</li>
+      <li style="margin:6px 0">Dans P16, choisir <b>NOUVELLE DATE</b>.</li>
+      <li style="margin:6px 0">Pour une date qui ne change pas (1er janvier, 1er mai…) : choisir <b>CHAQUE ANNÉE</b>. Entrer le <b>début</b> (jour, mois, heure <b>00:00</b>) puis la <b>fin</b> (lendemain, heure <b>00:00</b>), valider avec <b>OK</b>.</li>
+      <li style="margin:6px 0">Pour Pâques, l'Ascension et la Pentecôte (dates qui changent) : choisir <b>RÈGLE DE PÂQUES</b> et entrer le nombre de jours après le dimanche de Pâques, pour le début puis pour la fin, comme dans le tableau.</li>
+      <li style="margin:6px 0">Répéter pour chaque ligne du tableau (13 lignes), puis <b>VÉRIFIER DATES</b> pour contrôler la liste.</li>
+      <li style="margin:6px 0">À refaire pour <b>chaque canal</b> qui doit s'arrêter les jours fériés. Les intitulés exacts peuvent varier légèrement selon l'écran de l'horloge.</li>
+    </ol></div>
+    <h2>Tableau des jours fériés à programmer</h2>
+    <p class="note" style="margin-top:0">Toutes les lignes : début à <b>00:00</b> et fin à <b>00:00</b> le jour suivant (donc la journée entière).</p>` +
+    JF.map(r => `<div class="note" style="display:flex;gap:10px;align-items:flex-start"><b style="min-width:26px;font-size:18px;color:var(--brand)">${r[0]}</b><div style="flex:1"><b>${esc(r[3])}</b>${r[1] === "pq" ? ` <small style="color:var(--muted)">(règle de Pâques)</small>` : ` <small style="color:var(--muted)">(chaque année)</small>`}<br><span style="font-size:13.5px">Début : <b>${esc(String(d(r, r[2])))}</b> · 00:00<br>Fin : <b>${esc(String(d(r, r[4])))}</b> · 00:00</span></div></div>`).join("") +
+    `<p class="note">Les libellés des lignes de Pâques, de l'Ascension et de la Pentecôte sont des repères ajoutés : le tableau d'origine ne les nomme pas. Le simulateur d'horloge ne reproduit pas la règle de Pâques.</p>`;
+  };
   window.viewAcc = function (id, tab) {
     const a = ACCESSOIRES.find(x => x.id === id); if (!a) return viewAccList();
     setHead(`${a.marque} ${a.nom}`, true);
@@ -5108,6 +5132,7 @@
     if (tab === "sch") h += schemaPane(a.id);
     if (tab === "ntc") h += noticePane(a);
     if (tab === "pdf") h += pdfPane(a.id);
+    if (tab === "feries") h += feriesPane();
     if (tab === "racc") h += `<table>` + a.raccordement.map(r => `<tr><td>${esc(r.n)}</td><td><b>${esc(r.label)}</b><br>${esc(r.desc)}</td></tr>`).join("") + `</table>`;
     if (tab === "inst") h += `<div class="note"><ol class="plain" style="padding-left:20px;margin:0">${a.installation.map(s => `<li style="margin:6px 0">${esc(s)}</li>`).join("")}</ol></div>`;
     if (tab === "notes") h += (a.codes ? `<h2>Codes</h2><table>` + a.codes.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join("") + `</table>` : "") + (a.notes ? `<div class="note"><ul class="plain">${a.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : "");
