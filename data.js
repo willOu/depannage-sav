@@ -198,6 +198,12 @@ const NOTICES = {
 };
 
 const CHANGELOG = [
+  { v: "3.03", date: "2026-12-14", titre: "BFT RIGEL 6 (armoire 1 ou 2 moteurs battants)", items: [
+    "Nouvelle fiche BFT RIGEL 6 : bornier complet (moteurs 10 à 16, sorties AUX 0 à AUX 3, serrure, fins de course 41 à 45, commandes IC 1 à IC 4, STOP et SAFE 1 à SAFE 6 avec leurs entrées FAULT), barrettes d'usine, fusibles",
+    "Codes : diagnostic des entrées (STRE, PHOT, SWC1…), erreurs ER01 à ER08, ER1x, ER3x, ER7x, ERF3, ERF9, messages de l'autoconfiguration (OK / KO, BLOC, RST)",
+    "Tous les paramètres (menu PARAM) et logiques (menu LOGIC) avec valeurs usine, presets du menu simplifié, autoconfiguration avec ou sans fins de course, télécommandes, retour usine, mot de passe 1234",
+    "Notice en PDF (partie française et figures, 26 pages sur 100) et 6 schémas"
+  ], docs: ["BFT RIGEL 6 (D812865 00100_04, 23-12-16)"] },
   { v: "3.02", date: "2026-12-10", titre: "Theben : onglet « Prog. jour férié »", items: [
     "Nouvel onglet « Prog. jour férié » sur les horloges Theben TR 64x top2 et top3 BLE RC : explique comment utiliser le programme spécial P16 (arrêt permanent) et affiche à l'écran le tableau des 13 jours fériés à programmer (dates fixes chaque année et règle de Pâques), sans PDF à télécharger",
     "Marche à suivre pas à pas : MENU › PROGRAMME › canal › PROGRAMME SPÉCIAL › P16 › nouvelle date, à refaire pour chaque canal concerné"
@@ -11093,6 +11099,1969 @@ const MARQUES = [
       ]
     }
   },
+  {
+  "id": "bft-rigel6",
+  "nom": "RIGEL 6",
+  "modeles": "BFT RIGEL 6 — armoire universelle pour 1 ou 2 moteurs monophasés 230 V (battants électromécaniques ou hydrauliques), afficheur 4 chiffres, récepteur Clonix 433 MHz intégré (63 télécommandes)",
+  "type": "Portail battant 1 ou 2 vantaux — armoire RIGEL 6, menu simplifié avec presets, autoconfiguration avec ou sans fins de course, 6 entrées de sécurité",
+  "source": "Notice BFT RIGEL 6 (D812865 00100_04, 23-12-16) — partie française p. 10 et 50-61, figures p. 14-25",
+  "codes": [
+    {
+      "code": "STRE",
+      "type": "afficheur",
+      "titre": "Entrée Start externe (START E) activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "STRI",
+      "type": "afficheur",
+      "titre": "Entrée Start interne (START I) activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "OPEN",
+      "type": "afficheur",
+      "titre": "Entrée OPEN activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "CLS",
+      "type": "afficheur",
+      "titre": "Entrée CLOSE activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "PED",
+      "type": "afficheur",
+      "titre": "Entrée piéton (PED) activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "TIME",
+      "type": "afficheur",
+      "titre": "Entrée MINUTERIE activée ou tranche horaire en cours",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "STOP",
+      "type": "afficheur",
+      "titre": "Entrée STOP activée (contact ouvert)",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "PHOT",
+      "type": "afficheur",
+      "titre": "Photocellule (PHOT ou photocellule vérifiée) coupée ; entrée FAULT associée active",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "PHOP",
+      "type": "afficheur",
+      "titre": "Photocellule active à l'ouverture coupée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "PHCL",
+      "type": "afficheur",
+      "titre": "Photocellule active à la fermeture coupée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "BAR",
+      "type": "afficheur",
+      "titre": "Linteau / barre palpeuse (BAR) activé",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "BARO",
+      "type": "afficheur",
+      "titre": "Barre palpeuse à inversion à l'ouverture seulement activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "BARC",
+      "type": "afficheur",
+      "titre": "Barre palpeuse à inversion à la fermeture seulement activée",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "SWC1",
+      "type": "afficheur",
+      "titre": "Fin de course fermeture moteur 1 actif",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "SWO1",
+      "type": "afficheur",
+      "titre": "Fin de course ouverture moteur 1 actif",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "SWC2",
+      "type": "afficheur",
+      "titre": "Fin de course fermeture moteur 2 actif",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "SWO2",
+      "type": "afficheur",
+      "titre": "Fin de course ouverture moteur 2 actif",
+      "action": "Code de diagnostic : l'afficheur indique l'entrée qui est active. Si le portail ne bouge pas, contrôler le dispositif branché sur cette entrée et son câblage (barrettes en place sur les entrées NF non utilisées)."
+    },
+    {
+      "code": "ER01",
+      "type": "erreur",
+      "titre": "Essai des photocellules échoué",
+      "action": "Vérifier la connexion des photocellules et/ou la configuration des logiques (SAFE). L'émetteur des cellules vérifiées doit être alimenté par 24 Vsafe (borne 52)."
+    },
+    {
+      "code": "ER02",
+      "type": "erreur",
+      "titre": "Essai du linteau (barre palpeuse) échoué",
+      "action": "Vérifier la connexion des linteaux et/ou la configuration des logiques."
+    },
+    {
+      "code": "ER03",
+      "type": "erreur",
+      "titre": "Essai des photocellules d'ouverture échoué",
+      "action": "Vérifier la connexion des photocellules et/ou la configuration des paramètres / logiques."
+    },
+    {
+      "code": "ER04",
+      "type": "erreur",
+      "titre": "Essai des photocellules de fermeture échoué",
+      "action": "Vérifier la connexion des photocellules et/ou la configuration des paramètres / logiques."
+    },
+    {
+      "code": "ER06",
+      "type": "erreur",
+      "titre": "Essai du linteau 8K2 échoué",
+      "action": "Vérifier la connexion du linteau résistif 8,2 kΩ et/ou la configuration des paramètres / logiques."
+    },
+    {
+      "code": "ER07",
+      "type": "erreur",
+      "titre": "Essai du linteau d'ouverture échoué",
+      "action": "Vérifier la connexion du linteau et/ou la configuration des paramètres / logiques."
+    },
+    {
+      "code": "ER08",
+      "type": "erreur",
+      "titre": "Essai du linteau de fermeture échoué",
+      "action": "Vérifier la connexion du linteau et/ou la configuration des paramètres / logiques."
+    },
+    {
+      "code": "ER1x",
+      "type": "erreur",
+      "titre": "Erreur d'essai matériel de la carte (x = 0 à F)",
+      "action": "Vérifier les connexions sur le moteur. Si l'erreur reste : problème matériel sur la carte, s'adresser au SAV BFT."
+    },
+    {
+      "code": "ER3x",
+      "type": "erreur",
+      "titre": "Inversion pour obstacle (Amperostop) (x = 0 à F)",
+      "action": "Vérifier les éventuels obstacles le long du parcours (gonds, rail, butées, vantail qui frotte)."
+    },
+    {
+      "code": "ER7x",
+      "type": "erreur",
+      "titre": "Erreur interne de contrôle / supervision système (x = 0 à F)",
+      "action": "Éteindre puis rallumer la carte. Si le problème persiste, contacter le SAV."
+    },
+    {
+      "code": "ERF3",
+      "type": "erreur",
+      "titre": "Erreur de configuration des entrées SAFE",
+      "action": "Vérifier la configuration des entrées SAFE (logiques SAFE 1 à SAFE 6). Le type BAR 8K2 n'est pas accepté sur SAFE 3 à SAFE 6."
+    },
+    {
+      "code": "ERF9",
+      "type": "erreur",
+      "titre": "Surcharge de la sortie serrure électrique",
+      "action": "Vérifier les connexions de la serrure (bornes 28-29) ; serrure inadaptée (12 V, 15 W maxi)."
+    },
+    {
+      "code": "M1.o / M2.o / M1.c / M2.c",
+      "type": "afficheur",
+      "titre": "Autoconfiguration en cours",
+      "action": "Manœuvre d'ouverture (o) ou de fermeture (c) du moteur 1 ou 2 pendant l'AUTOSET. Ne pas couper les cellules ni toucher aux commandes."
+    },
+    {
+      "code": "OPEN / CLOSE",
+      "type": "afficheur",
+      "titre": "Étape de l'autoconfiguration",
+      "action": "OPEN : temps de travail mémorisé, OK lance le 2e cycle (calcul du couple). CLOSE : appuyer sur OK pour lancer la fermeture du moteur 2."
+    },
+    {
+      "code": "OK / KO",
+      "type": "afficheur",
+      "titre": "Fin de l'autoconfiguration",
+      "action": "OK : autoconfiguration réussie. KO : échec, recommencer à partir de la phase 1 (vantaux fermés)."
+    },
+    {
+      "code": "BLOC",
+      "type": "afficheur",
+      "titre": "Accès aux menus bloqué",
+      "action": "Après 10 mots de passe faux de suite : attendre 3 minutes avant de réessayer."
+    },
+    {
+      "code": "RST",
+      "type": "afficheur",
+      "titre": "Retour aux réglages d'usine",
+      "action": "Affiché à la mise sous tension avec STOP ouvert et les touches – et OK enfoncées : confirmer par OK dans les 3 s. Efface aussi toutes les télécommandes."
+    },
+    {
+      "code": "Liste des erreurs (STAT)",
+      "type": "afficheur",
+      "titre": "Historique des 30 dernières erreurs",
+      "action": "Menu Statistiques : version de la carte, nombre de manœuvres (en centaines), nombre de télécommandes, 30 dernières erreurs (2 premiers chiffres = position, 2 derniers = code ; 01 = la plus récente)."
+    }
+  ],
+  "parametres": {
+    "intro": "Menus PARAM (tableau A), LOGIC (tableau B), RADIO (tableau C), DEFAUT, LANGUE, AUTOSET, STAT, MOT DE PASSE, CHRONO. Valeurs usine = colonne Défaut de la notice. Un menu simplifié (p. 17) règle en quelques étapes : langue, type hydr / elec, nombre de moteurs, sens INT / EXT, preset (AR, SR, AC, SC, ind) puis autoset.",
+    "navigation": [
+      "Touches + (monter), − (descendre), OK (confirmer / allumer l'afficheur), + et − ensemble = sortir du menu.",
+      "OK une fois : menu simplifié ; OK deux fois : menu complet (Fig. 1).",
+      "Mot de passe (1234 par défaut) demandé seulement si la logique Niveau de protection est sur 1 à 4. Après 10 essais faux de suite : BLOC pendant 3 minutes.",
+      "Presets du menu simplifié : AR automatique résidentiel, SR semi-automatique résidentiel, AC automatique collectif, SC semi-automatique collectif, ind homme présent."
+    ],
+    "groupes": [
+      {
+        "nom": "Menu PARAM : temps",
+        "items": [
+          {
+            "code": "t. trav. mot.1",
+            "def": "60.0",
+            "titre": "Temps de travail moteur 1 (s)",
+            "valeurs": [
+              [
+                "3.0 – 180.0",
+                "Remplacé par la valeur réelle à la fin de l'autoconfiguration"
+              ]
+            ]
+          },
+          {
+            "code": "t. trav. mot.2",
+            "def": "60.0",
+            "titre": "Temps de travail moteur 2 (s)",
+            "valeurs": [
+              [
+                "3.0 – 180.0",
+                "Idem moteur 2"
+              ]
+            ]
+          },
+          {
+            "code": "ouv. partielle",
+            "def": "6",
+            "titre": "Ouverture partielle M1 (s)",
+            "valeurs": [
+              [
+                "3 – 90",
+                "Temps d'ouverture du moteur 1 sur commande piéton PED"
+              ]
+            ]
+          },
+          {
+            "code": "T RETARD OUV",
+            "def": "3",
+            "titre": "Retard ouverture moteur 2 (s)",
+            "valeurs": [
+              [
+                "0 – 10",
+                "Retard du moteur 2 par rapport au moteur 1 à l'ouverture"
+              ]
+            ]
+          },
+          {
+            "code": "T RETARD FER",
+            "def": "3",
+            "titre": "Retard fermeture moteur 1 (s)",
+            "valeurs": [
+              [
+                "0 – 25",
+                "Retard du moteur 1 par rapport au moteur 2 à la fermeture"
+              ]
+            ]
+          },
+          {
+            "code": "t. rall mot1 / mot2",
+            "def": "0",
+            "titre": "Temps de ralentissement (s)",
+            "valeurs": [
+              [
+                "0 – 30",
+                "Soustrait au temps de travail. Seulement avec fins de course ; pas avec les moteurs hydrauliques"
+              ]
+            ]
+          },
+          {
+            "code": "TCA",
+            "def": "10",
+            "titre": "Temps de fermeture automatique (s)",
+            "valeurs": [
+              [
+                "0 – 120",
+                "Pause avant refermeture (logique TCA = 1)"
+              ]
+            ]
+          },
+          {
+            "code": "T.EVAC.SEM",
+            "def": "40",
+            "titre": "Temps d'évacuation du sémaphore (s)",
+            "valeurs": [
+              [
+                "1 – 180",
+                "Gestion feux avec carte d'expansion"
+              ]
+            ]
+          },
+          {
+            "code": "t.sortie",
+            "def": "10",
+            "titre": "Durée de la sortie canal temporisé (s)",
+            "valeurs": [
+              [
+                "1 – 240",
+                "Sortie AUX = 15"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "nom": "Menu PARAM : forces, frein, obstacle",
+        "items": [
+          {
+            "code": "FORCE OUV",
+            "def": "50",
+            "titre": "Force à l'ouverture (%)",
+            "valeurs": [
+              [
+                "1 – 99",
+                "Agit directement sur la force de choc : mesurer selon EN 12445 / EN 12453"
+              ]
+            ]
+          },
+          {
+            "code": "FORCE FERM",
+            "def": "50",
+            "titre": "Force à la fermeture (%)",
+            "valeurs": [
+              [
+                "1 – 99",
+                "Idem à la fermeture"
+              ]
+            ]
+          },
+          {
+            "code": "force raL",
+            "def": "50",
+            "titre": "Force en ralentissement (%)",
+            "valeurs": [
+              [
+                "1 – 99",
+                "Force pendant le ralentissement"
+              ]
+            ]
+          },
+          {
+            "code": "frein",
+            "def": "0",
+            "titre": "Freinage (%)",
+            "valeurs": [
+              [
+                "0 – 99",
+                "Selon le poids du portail"
+              ]
+            ]
+          },
+          {
+            "code": "frein urg.",
+            "def": "60",
+            "titre": "Freinage d'urgence (%)",
+            "valeurs": [
+              [
+                "0 – 99",
+                "Freinage sur intervention d'une entrée BAR"
+              ]
+            ]
+          },
+          {
+            "code": "prer.",
+            "def": "30",
+            "titre": "Préchauffage moteurs (%)",
+            "valeurs": [
+              [
+                "0 – 99",
+                "0 = désactivé ; sonde NTC obligatoire, fixée au contact du moteur"
+              ]
+            ]
+          },
+          {
+            "code": "sens.obst.",
+            "def": "0",
+            "titre": "Sensibilité aux obstacles",
+            "valeurs": [
+              [
+                "0 – 99",
+                "0 = désactivée. Seulement avec fins de course, à vitesse normale (pas en ralentissement). Refaire un autoset après modification des forces / temps si active"
+              ]
+            ]
+          },
+          {
+            "code": "Entretien",
+            "def": "0",
+            "titre": "Seuil d'entretien (centaines de manœuvres)",
+            "valeurs": [
+              [
+                "0 – 250",
+                "Signalé sur une sortie AUX réglée sur Entretien (9) ou Clignotant et entretien (10)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "nom": "Menu LOGIC : fonctionnement",
+        "items": [
+          {
+            "code": "TCA",
+            "def": "0",
+            "titre": "Fermeture automatique",
+            "valeurs": [
+              [
+                "0",
+                "Non active"
+              ],
+              [
+                "1",
+                "Active"
+              ]
+            ]
+          },
+          {
+            "code": "FE.RAP",
+            "def": "0",
+            "titre": "Fermeture rapide",
+            "valeurs": [
+              [
+                "0",
+                "Non active"
+              ],
+              [
+                "1",
+                "Ferme 3 s après le dégagement des cellules sans attendre la fin du TCA"
+              ]
+            ]
+          },
+          {
+            "code": "MOUVT PAS A PAS",
+            "def": "0",
+            "titre": "Logique pas à pas (Start E, Start I, Ped)",
+            "valeurs": [
+              [
+                "0",
+                "4 pas"
+              ],
+              [
+                "1",
+                "3 pas (une impulsion en fermeture inverse)"
+              ],
+              [
+                "2",
+                "2 pas (chaque impulsion inverse)"
+              ]
+            ]
+          },
+          {
+            "code": "PREAL",
+            "def": "0",
+            "titre": "Préalarme",
+            "valeurs": [
+              [
+                "0",
+                "Clignotant au démarrage"
+              ],
+              [
+                "1",
+                "Clignotant 3 s avant le démarrage"
+              ]
+            ]
+          },
+          {
+            "code": "HOMME MORTE",
+            "def": "0",
+            "titre": "Homme présent",
+            "valeurs": [
+              [
+                "0",
+                "Impulsions"
+              ],
+              [
+                "1",
+                "Homme présent : 61 = OPEN Up, 62 = CLOSE Up ; sécurités inactives"
+              ],
+              [
+                "2",
+                "Homme présent d'urgence : après 3 échecs de suite des tests de sécurité (Er0x)"
+              ]
+            ]
+          },
+          {
+            "code": "BL.IMP.OUV",
+            "def": "0",
+            "titre": "Bloquer les impulsions à l'ouverture",
+            "valeurs": [
+              [
+                "0",
+                "Impulsion prise en compte"
+              ],
+              [
+                "1",
+                "Ignorée pendant l'ouverture"
+              ]
+            ]
+          },
+          {
+            "code": "BL.IMP.TCA",
+            "def": "0",
+            "titre": "Bloquer les impulsions pendant le TCA",
+            "valeurs": [
+              [
+                "0",
+                "Prise en compte"
+              ],
+              [
+                "1",
+                "Ignorée pendant la pause"
+              ]
+            ]
+          },
+          {
+            "code": "BLI.FE",
+            "def": "0",
+            "titre": "Bloquer les impulsions à la fermeture",
+            "valeurs": [
+              [
+                "0",
+                "Prise en compte"
+              ],
+              [
+                "1",
+                "Ignorée pendant la fermeture"
+              ]
+            ]
+          },
+          {
+            "code": "COUP BEL.OUV",
+            "def": "0",
+            "titre": "Coup de bélier à l'ouverture",
+            "valeurs": [
+              [
+                "0",
+                "Non actif"
+              ],
+              [
+                "1",
+                "Pousse 2 s en fermeture avant d'ouvrir (serrure). Butées mécaniques obligatoires"
+              ]
+            ]
+          },
+          {
+            "code": "COUP BEL.FE",
+            "def": "0",
+            "titre": "Coup de bélier à la fermeture",
+            "valeurs": [
+              [
+                "0",
+                "Non actif"
+              ],
+              [
+                "1",
+                "Pousse 2 s en ouverture avant de fermer. Butées mécaniques obligatoires"
+              ]
+            ]
+          },
+          {
+            "code": "MAINT.BLOC",
+            "def": "0",
+            "titre": "Maintien du blocage (hydrauliques)",
+            "valeurs": [
+              [
+                "0",
+                "Non actif"
+              ],
+              [
+                "1",
+                "Toutes les heures, 3 s de poussée vers la butée"
+              ]
+            ]
+          },
+          {
+            "code": "PRESS SWC",
+            "def": "0",
+            "titre": "Pression sur fin de course fermeture",
+            "valeurs": [
+              [
+                "0",
+                "Arrêt au fin de course"
+              ],
+              [
+                "1",
+                "Continue quelques secondes après le fin de course (butée mécanique de fermeture)"
+              ]
+            ]
+          },
+          {
+            "code": "1 MOT.ACTIF",
+            "def": "0",
+            "titre": "Nombre de moteurs",
+            "valeurs": [
+              [
+                "0",
+                "2 moteurs"
+              ],
+              [
+                "1",
+                "Moteur 1 seul (rien sur 14-15-16)"
+              ]
+            ]
+          },
+          {
+            "code": "INV.SENS.OUV",
+            "def": "0",
+            "titre": "Inversion du sens d'ouverture",
+            "valeurs": [
+              [
+                "0",
+                "Standard"
+              ],
+              [
+                "1",
+                "Sens inversé"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "nom": "Menu LOGIC : entrées de sécurité",
+        "items": [
+          {
+            "code": "SAFE 1 (72)",
+            "def": "0",
+            "titre": "Entrée de sécurité 1",
+            "valeurs": [
+              [
+                "0",
+                "PHOT : photocellule non vérifiée, active à l'ouverture et à la fermeture"
+              ],
+              [
+                "1",
+                "PHOT TEST : photocellule vérifiée"
+              ],
+              [
+                "2",
+                "PHOT OP : active seulement à l'ouverture"
+              ],
+              [
+                "3",
+                "PHOT OP TEST : vérifiée, seulement à l'ouverture"
+              ],
+              [
+                "4",
+                "PHOT CL : active seulement à la fermeture (inversion immédiate)"
+              ],
+              [
+                "5",
+                "PHOT CL TEST : vérifiée, seulement à la fermeture"
+              ],
+              [
+                "6",
+                "BAR : linteau / barre palpeuse (inversion 2 s)"
+              ],
+              [
+                "7",
+                "BAR TEST : linteau vérifié"
+              ],
+              [
+                "8",
+                "BAR 8K2 : linteau résistif (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "9",
+                "BAR OP : inversion à l'ouverture, arrêt à la fermeture"
+              ],
+              [
+                "10",
+                "BAR OP TEST"
+              ],
+              [
+                "11",
+                "BAR OP 8K2 (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "12",
+                "BAR CL : inversion à la fermeture, arrêt à l'ouverture"
+              ],
+              [
+                "13",
+                "BAR CL TEST"
+              ],
+              [
+                "14",
+                "BAR CL 8K2 (pas sur SAFE 3 à 6)"
+              ]
+            ]
+          },
+          {
+            "code": "SAFE 2 (74)",
+            "def": "6",
+            "titre": "Entrée de sécurité 2",
+            "valeurs": [
+              [
+                "0",
+                "PHOT : photocellule non vérifiée, active à l'ouverture et à la fermeture"
+              ],
+              [
+                "1",
+                "PHOT TEST : photocellule vérifiée"
+              ],
+              [
+                "2",
+                "PHOT OP : active seulement à l'ouverture"
+              ],
+              [
+                "3",
+                "PHOT OP TEST : vérifiée, seulement à l'ouverture"
+              ],
+              [
+                "4",
+                "PHOT CL : active seulement à la fermeture (inversion immédiate)"
+              ],
+              [
+                "5",
+                "PHOT CL TEST : vérifiée, seulement à la fermeture"
+              ],
+              [
+                "6",
+                "BAR : linteau / barre palpeuse (inversion 2 s)"
+              ],
+              [
+                "7",
+                "BAR TEST : linteau vérifié"
+              ],
+              [
+                "8",
+                "BAR 8K2 : linteau résistif (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "9",
+                "BAR OP : inversion à l'ouverture, arrêt à la fermeture"
+              ],
+              [
+                "10",
+                "BAR OP TEST"
+              ],
+              [
+                "11",
+                "BAR OP 8K2 (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "12",
+                "BAR CL : inversion à la fermeture, arrêt à l'ouverture"
+              ],
+              [
+                "13",
+                "BAR CL TEST"
+              ],
+              [
+                "14",
+                "BAR CL 8K2 (pas sur SAFE 3 à 6)"
+              ]
+            ]
+          },
+          {
+            "code": "SAFE 3 (77)",
+            "def": "2",
+            "titre": "Entrée de sécurité 3",
+            "valeurs": [
+              [
+                "0",
+                "PHOT : photocellule non vérifiée, active à l'ouverture et à la fermeture"
+              ],
+              [
+                "1",
+                "PHOT TEST : photocellule vérifiée"
+              ],
+              [
+                "2",
+                "PHOT OP : active seulement à l'ouverture"
+              ],
+              [
+                "3",
+                "PHOT OP TEST : vérifiée, seulement à l'ouverture"
+              ],
+              [
+                "4",
+                "PHOT CL : active seulement à la fermeture (inversion immédiate)"
+              ],
+              [
+                "5",
+                "PHOT CL TEST : vérifiée, seulement à la fermeture"
+              ],
+              [
+                "6",
+                "BAR : linteau / barre palpeuse (inversion 2 s)"
+              ],
+              [
+                "7",
+                "BAR TEST : linteau vérifié"
+              ],
+              [
+                "8",
+                "BAR 8K2 : linteau résistif (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "9",
+                "BAR OP : inversion à l'ouverture, arrêt à la fermeture"
+              ],
+              [
+                "10",
+                "BAR OP TEST"
+              ],
+              [
+                "11",
+                "BAR OP 8K2 (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "12",
+                "BAR CL : inversion à la fermeture, arrêt à l'ouverture"
+              ],
+              [
+                "13",
+                "BAR CL TEST"
+              ],
+              [
+                "14",
+                "BAR CL 8K2 (pas sur SAFE 3 à 6)"
+              ]
+            ]
+          },
+          {
+            "code": "SAFE 4 (79)",
+            "def": "4",
+            "titre": "Entrée de sécurité 4",
+            "valeurs": [
+              [
+                "0",
+                "PHOT : photocellule non vérifiée, active à l'ouverture et à la fermeture"
+              ],
+              [
+                "1",
+                "PHOT TEST : photocellule vérifiée"
+              ],
+              [
+                "2",
+                "PHOT OP : active seulement à l'ouverture"
+              ],
+              [
+                "3",
+                "PHOT OP TEST : vérifiée, seulement à l'ouverture"
+              ],
+              [
+                "4",
+                "PHOT CL : active seulement à la fermeture (inversion immédiate)"
+              ],
+              [
+                "5",
+                "PHOT CL TEST : vérifiée, seulement à la fermeture"
+              ],
+              [
+                "6",
+                "BAR : linteau / barre palpeuse (inversion 2 s)"
+              ],
+              [
+                "7",
+                "BAR TEST : linteau vérifié"
+              ],
+              [
+                "8",
+                "BAR 8K2 : linteau résistif (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "9",
+                "BAR OP : inversion à l'ouverture, arrêt à la fermeture"
+              ],
+              [
+                "10",
+                "BAR OP TEST"
+              ],
+              [
+                "11",
+                "BAR OP 8K2 (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "12",
+                "BAR CL : inversion à la fermeture, arrêt à l'ouverture"
+              ],
+              [
+                "13",
+                "BAR CL TEST"
+              ],
+              [
+                "14",
+                "BAR CL 8K2 (pas sur SAFE 3 à 6)"
+              ]
+            ]
+          },
+          {
+            "code": "SAFE 5 (82)",
+            "def": "0",
+            "titre": "Entrée de sécurité 5",
+            "valeurs": [
+              [
+                "0",
+                "PHOT : photocellule non vérifiée, active à l'ouverture et à la fermeture"
+              ],
+              [
+                "1",
+                "PHOT TEST : photocellule vérifiée"
+              ],
+              [
+                "2",
+                "PHOT OP : active seulement à l'ouverture"
+              ],
+              [
+                "3",
+                "PHOT OP TEST : vérifiée, seulement à l'ouverture"
+              ],
+              [
+                "4",
+                "PHOT CL : active seulement à la fermeture (inversion immédiate)"
+              ],
+              [
+                "5",
+                "PHOT CL TEST : vérifiée, seulement à la fermeture"
+              ],
+              [
+                "6",
+                "BAR : linteau / barre palpeuse (inversion 2 s)"
+              ],
+              [
+                "7",
+                "BAR TEST : linteau vérifié"
+              ],
+              [
+                "8",
+                "BAR 8K2 : linteau résistif (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "9",
+                "BAR OP : inversion à l'ouverture, arrêt à la fermeture"
+              ],
+              [
+                "10",
+                "BAR OP TEST"
+              ],
+              [
+                "11",
+                "BAR OP 8K2 (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "12",
+                "BAR CL : inversion à la fermeture, arrêt à l'ouverture"
+              ],
+              [
+                "13",
+                "BAR CL TEST"
+              ],
+              [
+                "14",
+                "BAR CL 8K2 (pas sur SAFE 3 à 6)"
+              ]
+            ]
+          },
+          {
+            "code": "SAFE 6 (84)",
+            "def": "6",
+            "titre": "Entrée de sécurité 6",
+            "valeurs": [
+              [
+                "0",
+                "PHOT : photocellule non vérifiée, active à l'ouverture et à la fermeture"
+              ],
+              [
+                "1",
+                "PHOT TEST : photocellule vérifiée"
+              ],
+              [
+                "2",
+                "PHOT OP : active seulement à l'ouverture"
+              ],
+              [
+                "3",
+                "PHOT OP TEST : vérifiée, seulement à l'ouverture"
+              ],
+              [
+                "4",
+                "PHOT CL : active seulement à la fermeture (inversion immédiate)"
+              ],
+              [
+                "5",
+                "PHOT CL TEST : vérifiée, seulement à la fermeture"
+              ],
+              [
+                "6",
+                "BAR : linteau / barre palpeuse (inversion 2 s)"
+              ],
+              [
+                "7",
+                "BAR TEST : linteau vérifié"
+              ],
+              [
+                "8",
+                "BAR 8K2 : linteau résistif (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "9",
+                "BAR OP : inversion à l'ouverture, arrêt à la fermeture"
+              ],
+              [
+                "10",
+                "BAR OP TEST"
+              ],
+              [
+                "11",
+                "BAR OP 8K2 (pas sur SAFE 3 à 6)"
+              ],
+              [
+                "12",
+                "BAR CL : inversion à la fermeture, arrêt à l'ouverture"
+              ],
+              [
+                "13",
+                "BAR CL TEST"
+              ],
+              [
+                "14",
+                "BAR CL 8K2 (pas sur SAFE 3 à 6)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "nom": "Menu LOGIC : commandes, radio, sorties",
+        "items": [
+          {
+            "code": "IC 1 (61)",
+            "def": "0",
+            "titre": "Entrée de commande 1",
+            "valeurs": [
+              [
+                "0",
+                "Start E (pas à pas, démarrage externe)"
+              ],
+              [
+                "1",
+                "Start I (pas à pas, démarrage interne)"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped (ouverture piétonne)"
+              ],
+              [
+                "5",
+                "Timer (comme Open, fermeture garantie après coupure)"
+              ],
+              [
+                "6",
+                "Timer piéton"
+              ]
+            ]
+          },
+          {
+            "code": "IC 2 (62)",
+            "def": "4",
+            "titre": "Entrée de commande 2",
+            "valeurs": [
+              [
+                "0",
+                "Start E (pas à pas, démarrage externe)"
+              ],
+              [
+                "1",
+                "Start I (pas à pas, démarrage interne)"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped (ouverture piétonne)"
+              ],
+              [
+                "5",
+                "Timer (comme Open, fermeture garantie après coupure)"
+              ],
+              [
+                "6",
+                "Timer piéton"
+              ]
+            ]
+          },
+          {
+            "code": "IC 3 (64)",
+            "def": "2",
+            "titre": "Entrée de commande 3",
+            "valeurs": [
+              [
+                "0",
+                "Start E (pas à pas, démarrage externe)"
+              ],
+              [
+                "1",
+                "Start I (pas à pas, démarrage interne)"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped (ouverture piétonne)"
+              ],
+              [
+                "5",
+                "Timer (comme Open, fermeture garantie après coupure)"
+              ],
+              [
+                "6",
+                "Timer piéton"
+              ]
+            ]
+          },
+          {
+            "code": "IC 4 (65)",
+            "def": "3",
+            "titre": "Entrée de commande 4",
+            "valeurs": [
+              [
+                "0",
+                "Start E (pas à pas, démarrage externe)"
+              ],
+              [
+                "1",
+                "Start I (pas à pas, démarrage interne)"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped (ouverture piétonne)"
+              ],
+              [
+                "5",
+                "Timer (comme Open, fermeture garantie après coupure)"
+              ],
+              [
+                "6",
+                "Timer piéton"
+              ]
+            ]
+          },
+          {
+            "code": "1ch",
+            "def": "0",
+            "titre": "Canal radio 1",
+            "valeurs": [
+              [
+                "0",
+                "Start E"
+              ],
+              [
+                "1",
+                "Start I"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped"
+              ],
+              [
+                "5",
+                "STOP"
+              ],
+              [
+                "6 – 9",
+                "AUX0 à AUX3"
+              ],
+              [
+                "10 – 11",
+                "ExpO1 / ExpO2"
+              ]
+            ]
+          },
+          {
+            "code": "2ch",
+            "def": "4",
+            "titre": "Canal radio 2",
+            "valeurs": [
+              [
+                "0",
+                "Start E"
+              ],
+              [
+                "1",
+                "Start I"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped"
+              ],
+              [
+                "5",
+                "STOP"
+              ],
+              [
+                "6 – 9",
+                "AUX0 à AUX3"
+              ],
+              [
+                "10 – 11",
+                "ExpO1 / ExpO2"
+              ]
+            ]
+          },
+          {
+            "code": "3ch",
+            "def": "2",
+            "titre": "Canal radio 3",
+            "valeurs": [
+              [
+                "0",
+                "Start E"
+              ],
+              [
+                "1",
+                "Start I"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped"
+              ],
+              [
+                "5",
+                "STOP"
+              ],
+              [
+                "6 – 9",
+                "AUX0 à AUX3"
+              ],
+              [
+                "10 – 11",
+                "ExpO1 / ExpO2"
+              ]
+            ]
+          },
+          {
+            "code": "4ch",
+            "def": "5",
+            "titre": "Canal radio 4",
+            "valeurs": [
+              [
+                "0",
+                "Start E"
+              ],
+              [
+                "1",
+                "Start I"
+              ],
+              [
+                "2",
+                "Open"
+              ],
+              [
+                "3",
+                "Close"
+              ],
+              [
+                "4",
+                "Ped"
+              ],
+              [
+                "5",
+                "STOP"
+              ],
+              [
+                "6 – 9",
+                "AUX0 à AUX3"
+              ],
+              [
+                "10 – 11",
+                "ExpO1 / ExpO2"
+              ]
+            ]
+          },
+          {
+            "code": "AUX 0 (20-21)",
+            "def": "6",
+            "titre": "Sortie AUX 0",
+            "valeurs": [
+              [
+                "0",
+                "Canal radio monostable (1 s)"
+              ],
+              [
+                "1",
+                "SCA voyant portail ouvert"
+              ],
+              [
+                "2",
+                "Lumière de courtoisie (90 s après la manœuvre)"
+              ],
+              [
+                "3",
+                "Lumière de zone (pendant la manœuvre)"
+              ],
+              [
+                "4",
+                "Lumière escaliers (1 s au départ)"
+              ],
+              [
+                "5",
+                "Alarme portail ouvert (2 × TCA)"
+              ],
+              [
+                "6",
+                "Clignotant"
+              ],
+              [
+                "7",
+                "Serrure à déclic (2 s)"
+              ],
+              [
+                "8",
+                "Serrure à aimant"
+              ],
+              [
+                "9",
+                "Entretien"
+              ],
+              [
+                "10",
+                "Clignotant et entretien"
+              ],
+              [
+                "13",
+                "État portail (fermé quand le portail est fermé)"
+              ],
+              [
+                "14",
+                "Canal radio bistable"
+              ],
+              [
+                "15",
+                "Canal radio temporisé (t.sortie)"
+              ]
+            ]
+          },
+          {
+            "code": "AUX 1 (22-23)",
+            "def": "3",
+            "titre": "Sortie AUX 1",
+            "valeurs": [
+              [
+                "0",
+                "Canal radio monostable (1 s)"
+              ],
+              [
+                "1",
+                "SCA voyant portail ouvert"
+              ],
+              [
+                "2",
+                "Lumière de courtoisie (90 s après la manœuvre)"
+              ],
+              [
+                "3",
+                "Lumière de zone (pendant la manœuvre)"
+              ],
+              [
+                "4",
+                "Lumière escaliers (1 s au départ)"
+              ],
+              [
+                "5",
+                "Alarme portail ouvert (2 × TCA)"
+              ],
+              [
+                "6",
+                "Clignotant"
+              ],
+              [
+                "7",
+                "Serrure à déclic (2 s)"
+              ],
+              [
+                "8",
+                "Serrure à aimant"
+              ],
+              [
+                "9",
+                "Entretien"
+              ],
+              [
+                "10",
+                "Clignotant et entretien"
+              ],
+              [
+                "13",
+                "État portail (fermé quand le portail est fermé)"
+              ],
+              [
+                "14",
+                "Canal radio bistable"
+              ],
+              [
+                "15",
+                "Canal radio temporisé (t.sortie)"
+              ]
+            ]
+          },
+          {
+            "code": "AUX 2 (24-25)",
+            "def": "1",
+            "titre": "Sortie AUX 2",
+            "valeurs": [
+              [
+                "0",
+                "Canal radio monostable (1 s)"
+              ],
+              [
+                "1",
+                "SCA voyant portail ouvert"
+              ],
+              [
+                "2",
+                "Lumière de courtoisie (90 s après la manœuvre)"
+              ],
+              [
+                "3",
+                "Lumière de zone (pendant la manœuvre)"
+              ],
+              [
+                "4",
+                "Lumière escaliers (1 s au départ)"
+              ],
+              [
+                "5",
+                "Alarme portail ouvert (2 × TCA)"
+              ],
+              [
+                "6",
+                "Clignotant"
+              ],
+              [
+                "7",
+                "Serrure à déclic (2 s)"
+              ],
+              [
+                "8",
+                "Serrure à aimant"
+              ],
+              [
+                "9",
+                "Entretien"
+              ],
+              [
+                "10",
+                "Clignotant et entretien"
+              ],
+              [
+                "13",
+                "État portail (fermé quand le portail est fermé)"
+              ],
+              [
+                "14",
+                "Canal radio bistable"
+              ],
+              [
+                "15",
+                "Canal radio temporisé (t.sortie)"
+              ]
+            ]
+          },
+          {
+            "code": "AUX 3 (26-27)",
+            "def": "0",
+            "titre": "Sortie AUX 3",
+            "valeurs": [
+              [
+                "0",
+                "Canal radio monostable (1 s)"
+              ],
+              [
+                "1",
+                "SCA voyant portail ouvert"
+              ],
+              [
+                "2",
+                "Lumière de courtoisie (90 s après la manœuvre)"
+              ],
+              [
+                "3",
+                "Lumière de zone (pendant la manœuvre)"
+              ],
+              [
+                "4",
+                "Lumière escaliers (1 s au départ)"
+              ],
+              [
+                "5",
+                "Alarme portail ouvert (2 × TCA)"
+              ],
+              [
+                "6",
+                "Clignotant"
+              ],
+              [
+                "7",
+                "Serrure à déclic (2 s)"
+              ],
+              [
+                "8",
+                "Serrure à aimant"
+              ],
+              [
+                "9",
+                "Entretien"
+              ],
+              [
+                "10",
+                "Clignotant et entretien"
+              ],
+              [
+                "13",
+                "État portail (fermé quand le portail est fermé)"
+              ],
+              [
+                "14",
+                "Canal radio bistable"
+              ],
+              [
+                "15",
+                "Canal radio temporisé (t.sortie)"
+              ]
+            ]
+          },
+          {
+            "code": "SERRURE (28-29)",
+            "def": "0",
+            "titre": "Type de serrure",
+            "valeurs": [
+              [
+                "0",
+                "Serrure à déclic 12 V"
+              ],
+              [
+                "1",
+                "Serrure à aimant 12 V"
+              ]
+            ]
+          },
+          {
+            "code": "CODE FIXE",
+            "def": "0",
+            "titre": "Code fixe",
+            "valeurs": [
+              [
+                "0",
+                "Rolling code (clones à code fixe refusés)"
+              ],
+              [
+                "1",
+                "Code fixe accepté"
+              ]
+            ]
+          },
+          {
+            "code": "Niveau de protection",
+            "def": "0",
+            "titre": "Mot de passe et mémorisation radio",
+            "valeurs": [
+              [
+                "0",
+                "Pas de mot de passe ; mémorisation par radio, clones et replay acceptés"
+              ],
+              [
+                "1",
+                "Mot de passe demandé (1234 par défaut)"
+              ],
+              [
+                "2",
+                "Mot de passe + mémorisation par radio et clones désactivés"
+              ],
+              [
+                "3",
+                "Mot de passe + mémorisation par radio et replay désactivés"
+              ],
+              [
+                "4",
+                "Mot de passe + tout désactivé (télécommandes seulement par le menu Radio, pas de U-Link)"
+              ]
+            ]
+          },
+          {
+            "code": "chrono",
+            "def": "0",
+            "titre": "Tranches horaires",
+            "valeurs": [
+              [
+                "0",
+                "Non active"
+              ],
+              [
+                "1",
+                "Tranches en minuterie"
+              ],
+              [
+                "2",
+                "Tranches en minuterie piétonne"
+              ]
+            ]
+          },
+          {
+            "code": "MODE SERIE / ADRESSE",
+            "def": "0",
+            "titre": "Réseau BFT (U-Link)",
+            "valeurs": [
+              [
+                "0",
+                "SLAVE standard"
+              ],
+              [
+                "1",
+                "MASTER standard"
+              ],
+              [
+                "0 – 119",
+                "Adresse de la carte"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bornier": {
+    "groupes": [
+      {
+        "nom": "Alimentation et moteurs",
+        "bornes": [
+          {
+            "n": "L · N · GND",
+            "label": "Alimentation 230 V 50/60 Hz",
+            "desc": "Phase, neutre, terre.",
+            "t": "alim"
+          },
+          {
+            "n": "10 · 11 · 12",
+            "label": "Moteur 1",
+            "desc": "10 et 12 = marche, 11 = commun. Retard de déphasage en fermeture.",
+            "t": "moteur"
+          },
+          {
+            "n": "14 · 15 · 16",
+            "label": "Moteur 2",
+            "desc": "14 et 16 = marche, 15 = commun. Retard de déphasage à l'ouverture. Rien sur ces bornes si 1 MOT.ACTIF = 1.",
+            "t": "moteur"
+          },
+          {
+            "n": "NTC",
+            "label": "Sonde de température",
+            "desc": "Pour le préchauffage des moteurs (paramètre prer.).",
+            "t": "autre"
+          },
+          {
+            "n": "Y · #",
+            "label": "Antenne 433 MHz",
+            "desc": "Âme et blindage, câble coaxial RG58.",
+            "t": "autre"
+          }
+        ]
+      },
+      {
+        "nom": "Sorties",
+        "bornes": [
+          {
+            "n": "20 · 21",
+            "label": "AUX 0 — 230 V alimenté",
+            "desc": "80 W maxi. Défaut : clignotant (logique AUX 0 = 6).",
+            "t": "sortie"
+          },
+          {
+            "n": "22 · 23",
+            "label": "AUX 1 — 230 V alimenté",
+            "desc": "80 W maxi. Défaut : lumière de zone (3).",
+            "t": "sortie"
+          },
+          {
+            "n": "24 · 25",
+            "label": "AUX 2 — contact libre NO",
+            "desc": "230 V~ 80 W maxi. Défaut : voyant portail ouvert SCA (1).",
+            "t": "sortie"
+          },
+          {
+            "n": "26 · 27",
+            "label": "AUX 3 — contact libre NO",
+            "desc": "24 V~ 10 W maxi. Défaut : 2e canal radio (monostable, 0).",
+            "t": "sortie"
+          },
+          {
+            "n": "28 · 29",
+            "label": "Serrure 12 V",
+            "desc": "15 W maxi. Logique SERRURE : 0 = déclic (impulsion à chaque ouverture / fermeture), 1 = aimant (alimentée portail fermé et en fermeture).",
+            "t": "sortie"
+          },
+          {
+            "n": "50 · 51",
+            "label": "Alimentation accessoires 24 V~",
+            "desc": "50 = 24 V−, 51 = 24 V+. 1 A maxi.",
+            "t": "alim"
+          },
+          {
+            "n": "52",
+            "label": "24 Vsafe+",
+            "desc": "Alimentation des émetteurs des sécurités vérifiées (cellules, linteau) : active seulement pendant la manœuvre.",
+            "t": "alim"
+          }
+        ]
+      },
+      {
+        "nom": "Fins de course",
+        "bornes": [
+          {
+            "n": "41",
+            "label": "Commun fins de course (+REF SWE)",
+            "desc": "",
+            "t": "autre"
+          },
+          {
+            "n": "42",
+            "label": "SWC1 — fermeture moteur 1",
+            "desc": "NF. Barrette d'usine 41-42 si non utilisé.",
+            "t": "nf"
+          },
+          {
+            "n": "43",
+            "label": "SWO1 — ouverture moteur 1",
+            "desc": "NF. Barrette 41-43.",
+            "t": "nf"
+          },
+          {
+            "n": "44",
+            "label": "SWC2 — fermeture moteur 2",
+            "desc": "NF. Barrette 41-44.",
+            "t": "nf"
+          },
+          {
+            "n": "45",
+            "label": "SWO2 — ouverture moteur 2",
+            "desc": "NF. Barrette 41-45.",
+            "t": "nf"
+          }
+        ]
+      },
+      {
+        "nom": "Commandes",
+        "bornes": [
+          {
+            "n": "60",
+            "label": "Commun IC 1 et IC 2",
+            "desc": "",
+            "t": "autre"
+          },
+          {
+            "n": "61",
+            "label": "IC 1",
+            "desc": "NO. Défaut START E. En homme présent : OPEN Up.",
+            "t": "no"
+          },
+          {
+            "n": "62",
+            "label": "IC 2",
+            "desc": "NO. Défaut PED. En homme présent : CLOSE Up.",
+            "t": "no"
+          },
+          {
+            "n": "63",
+            "label": "Commun IC 3 et IC 4",
+            "desc": "",
+            "t": "autre"
+          },
+          {
+            "n": "64",
+            "label": "IC 3",
+            "desc": "NO. Défaut OPEN.",
+            "t": "no"
+          },
+          {
+            "n": "65",
+            "label": "IC 4",
+            "desc": "NO. Défaut CLOSE.",
+            "t": "no"
+          }
+        ]
+      },
+      {
+        "nom": "Sécurités",
+        "bornes": [
+          {
+            "n": "70",
+            "label": "Commun STOP, SAFE 1, SAFE 2",
+            "desc": "",
+            "t": "autre"
+          },
+          {
+            "n": "71",
+            "label": "STOP",
+            "desc": "NF. Barrette 70-71 si non utilisé.",
+            "t": "nf"
+          },
+          {
+            "n": "72 · 73",
+            "label": "SAFE 1 / FAULT 1",
+            "desc": "NF, défaut PHOT. FAULT = contact de vérification du dispositif. Barrette 70-72.",
+            "t": "nf"
+          },
+          {
+            "n": "74 · 75",
+            "label": "SAFE 2 / FAULT 2",
+            "desc": "NF, défaut BAR. Barrette 70-74.",
+            "t": "nf"
+          },
+          {
+            "n": "76",
+            "label": "Commun SAFE 3 et SAFE 4",
+            "desc": "",
+            "t": "autre"
+          },
+          {
+            "n": "77 · 78",
+            "label": "SAFE 3 / FAULT 3",
+            "desc": "NF, défaut PHOT OP. Barrette 76-77.",
+            "t": "nf"
+          },
+          {
+            "n": "79 · 80",
+            "label": "SAFE 4 / FAULT 4",
+            "desc": "NF, défaut PHOT CL. Barrette 76-79.",
+            "t": "nf"
+          },
+          {
+            "n": "81",
+            "label": "Commun SAFE 5 et SAFE 6",
+            "desc": "",
+            "t": "autre"
+          },
+          {
+            "n": "82 · 83",
+            "label": "SAFE 5 / FAULT 5",
+            "desc": "NF, défaut PHOT. Barrette 81-82.",
+            "t": "nf"
+          },
+          {
+            "n": "84 · 85",
+            "label": "SAFE 6 / FAULT 6",
+            "desc": "NF, défaut BAR. Barrette 81-84.",
+            "t": "nf"
+          }
+        ]
+      }
+    ],
+    "fusibles": "F1 = 315 mA T (230 V), F2 = 6,3 A F (230 V). Pile lithium 3 V CR 1220 (horloge). Alimentation 230 V 50/60 Hz ; accessoires 24 V~ 1 A maxi ; moteurs 230 V : de 2 × 250 W à 2 × 650 W (ou 1 × 500 à 750 W) selon le cycle d'utilisation et la température, voir le tableau p. 52 ; total M1 + M2 + AUX + serrure ≤ 1 300 W à 50 °C ; -20 / +50 °C (ou +55 °C selon la version).",
+    "notes": [
+      "Barrettes pré-câblées d'usine : 41-42, 41-43, 41-44, 41-45, 70-71, 70-72, 70-74, 76-77, 76-79, 81-82, 81-84. Les retirer seulement si un dispositif est branché sur la borne.",
+      "Les 2 moteurs doivent être du même type. Avec 1 MOT.ACTIF = 1, ne rien brancher sur 14-15-16.",
+      "Sécurités vérifiées : alimenter l'émetteur par 24 Vsafe (52) et relier le contact de test à l'entrée FAULT correspondante (Fig. E). Sécurités non vérifiées de type D : entretien obligatoire au moins tous les six mois.",
+      "BAR 8K2 (linteau résistif) seulement sur SAFE 1 et SAFE 2, sinon ERF3.",
+      "Lieu public ou fermeture automatique : la notice recommande 2 paires de cellules, à 5 cm et à 40-50 cm de hauteur.",
+      "Antenne accordée 433 MHz, câble RG58 ; certains modules U-Link réduisent la portée radio."
+    ]
+  },
+  "apprentissage": {
+    "avant": [
+      "Montage et sécurités terminés, forces d'ouverture / fermeture, ralentissement et temps de ralentissement réglés.",
+      "Vantaux amenés en position fermée (sur les fins de course de fermeture).",
+      "Le faire moteurs froids (pas juste après une série de manœuvres). Pendant l'autoset la détection d'obstacle n'est pas active : surveiller la zone."
+    ],
+    "etapes": [
+      "Menu AUTOSET, OK : le moteur 1 ouvre (M1.o), puis le moteur 2 (M2.o).",
+      "Avec fins de course : attendre les fins de course d'ouverture. Sans fins de course : appuyer sur OK pour arrêter chaque moteur en fin d'ouverture.",
+      "CLOSE s'affiche : OK, le moteur 2 ferme (M2.c), puis le moteur 1 (M1.c) ; avec fins de course attendre leur action, sans fins de course arrêter chaque moteur par OK.",
+      "OPEN s'affiche (temps de travail mémorisé) : OK lance un 2e cycle complet pour calculer le couple nécessaire (ouverture M1, M2, puis CLOSE, OK, fermeture M2, M1).",
+      "OK = autoconfiguration réussie ; KO = recommencer depuis le début. Avec 1 moteur actif, les phases du moteur 2 sont sautées."
+    ],
+    "apres": [
+      "Contrôler les valeurs réglées automatiquement et mesurer les forces de choc (EN 12445 / EN 12453).",
+      "Télécommandes : menu RADIO › adj 1ch à adj 4ch, appuyer sur la touche cachée, relâcher, puis la touche voulue. effacer 64 = efface toutes les télécommandes ; effacer 1 = une seule ; cod rk = code du récepteur. Marquer la première télécommande mémorisée (MASTER), elle sert au clonage.",
+      "Ajout par radio près de l'armoire (niveau de protection 0 ou 1) : touche cachée puis touche normale d'une télécommande déjà mémorisée, puis dans les 10 s touche cachée et touche normale de la nouvelle.",
+      "Retour usine : couper le courant, ouvrir l'entrée STOP, maintenir – et OK, remettre le courant, RST s'affiche : OK dans les 3 s. Tout est effacé (télécommandes comprises) : refaire l'autoconfiguration.",
+      "Menu DEFAUT : remet les paramètres par défaut ; refaire ensuite l'autoconfiguration.",
+      "Menu CHRONO : 2 tranches horaires par jour pendant lesquelles le portail reste ouvert (logique chrono = 1 ou 2)."
+    ]
+  }
+},
   {
       "id": "bft-thalia-a80-a160",
       "nom": "THALIA",

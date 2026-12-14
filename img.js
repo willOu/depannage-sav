@@ -411,6 +411,14 @@
       S("v2-ev-ayros24-1", "Vue éclatée Ayros 24 V", 1, "Éclaté des pièces détachées Ayros 24 V (fichier « Vue éclatée Ayros 24V »)."),
       S("v2-ev-ayros24-2", "Vue éclatée Ayros 24 V : nomenclature", 2, "Codes pièces par modèle.")
     ],
+    "bft-rigel6": [
+      S("bft-rigel6-p14", "Installation rapide et bornier", 14, "Fig. A et B : implantation de la carte, bornes, fusibles F1 / F2, raccordement d'une paire de cellules non vérifiées."),
+      S("bft-rigel6-p17", "Menu simplifié (français)", 17, "Langue, type hydr / elec, nombre de moteurs, sens INT / EXT, presets AR / SR / AC / SC / ind et leurs valeurs, autoset, télécommande."),
+      S("bft-rigel6-p21", "Autoconfiguration avec fins de course", 21, "Fig. D1 : étapes M1.o, M2.o, CLOSE, M2.c, M1.c, OPEN, puis OK / KO."),
+      S("bft-rigel6-p22", "Autoconfiguration sans fins de course", 22, "Fig. D2 : même séquence, chaque moteur arrêté par OK."),
+      S("bft-rigel6-p23", "Sécurités vérifiées (SAFE 1 à 6)", 23, "Fig. E : branchement des cellules et linteaux vérifiés avec les entrées FAULT."),
+      S("bft-rigel6-p24", "Pression fin de course, sens, expansion, reset", 24, "Fig. F, G, H : réglage du fin de course de fermeture, sens d'ouverture, carte d'expansion et programmateur, retour usine.")
+    ],
     "v2-hyperfor4000": [
       S("v2-hyperfor-p74", "Branchements électriques", 74, "Carte supérieure (S1 à S9, H1 à H8, E1 à E5, T1-T2) et carte inférieure (moteur, REL1 à REL3, clignotant, alimentation), LED et fusibles F1 / F2."),
       S("v2-hyperfor-p75", "Implantation de l'armoire", 75, "Vue de l'armoire : bornes, afficheur, touches, fusibles."),

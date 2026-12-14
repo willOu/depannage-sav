@@ -547,6 +547,16 @@ window.NOTICES_PDF = {
 "m": 0
 }
 ],
+"bft-rigel6": [
+{
+"f": "notices/bft-rigel6-d812865-00100-04.pdf",
+"t": "Notice BFT RIGEL 6 (FR + figures)",
+"p": 26,
+"pt": 100,
+"ko": 2371,
+"m": 0
+}
+],
 "v2-hyperfor4000": [
 {
 "f": "notices/hyperfor-4000-i-zis393-01-02-2023.pdf",
