@@ -198,6 +198,11 @@ const NOTICES = {
 };
 
 const CHANGELOG = [
+  { v: "3.04", date: "2026-12-22", titre: "AFCA Modulis 3 (armoire universelle)", items: [
+    "Nouvelle fiche AFCA / ERF Modulis 3 : bornier complet (1 à 55 et cartes moteur), écrans de programmation 10 à 220 avec valeurs usine, défauts et menus de diagnostic",
+    "Raccordement des barres palpeuses AFCA avec et sans autotest",
+    "Notice en PDF (27 pages) et 7 schémas"
+  ], docs: ["Notice Modulis 3 (Doc 19.1.a indice 81, ERF 22/06/05)"] },
   { v: "3.03", date: "2026-12-14", titre: "BFT RIGEL 6 (armoire 1 ou 2 moteurs battants)", items: [
     "Nouvelle fiche BFT RIGEL 6 : bornier complet (moteurs 10 à 16, sorties AUX 0 à AUX 3, serrure, fins de course 41 à 45, commandes IC 1 à IC 4, STOP et SAFE 1 à SAFE 6 avec leurs entrées FAULT), barrettes d'usine, fusibles",
     "Codes : diagnostic des entrées (STRE, PHOT, SWC1…), erreurs ER01 à ER08, ER1x, ER3x, ER7x, ERF3, ERF9, messages de l'autoconfiguration (OK / KO, BLOC, RST)",
@@ -34089,6 +34094,885 @@ const MARQUES = [
           "apres": [
             "Menu USINE : retour aux valeurs usine (efface tous les réglages), historique des défauts, sens du moteur, mot de passe.",
             "Essai selon les normes en vigueur ; contrôler les sécurités et l'arrêt d'urgence."
+          ]
+        }
+      },
+      {
+        "id": "afca-modulis3",
+        "nom": "MODULIS 3",
+        "modeles": "AFCA / ERF Modulis 3 — armoire de commande universelle, 230 V mono ou 230 / 400 V tri, 1 ou 2 moteurs (carte moteur 2 en option), afficheur LCD 4 × 16 et 4 boutons",
+        "type": "Portail, porte, barrière, borne — armoire universelle 1 ou 2 moteurs, avec ou sans fins de course, 4 contacts option, sécurités contact sec ou NPN",
+        "source": "Notice de mise en service Modulis 3 (Doc 19.1.a indice 81, ERF 22/06/05) — 27 pages",
+        "codes": [
+          {
+            "code": "PRET",
+            "type": "afficheur",
+            "titre": "Armoire prête",
+            "action": "C.CYCLE = nombre de cycles depuis la mise en service, C.Partiel = depuis la dernière remise à zéro (menu MAINTENANCE). « (porte ouverte) » ou « entrouverte » (sur aucun fin de course) peut s'afficher. Une fonction spéciale du sélecteur s'affiche sur la dernière ligne."
+          },
+          {
+            "code": "OUVERTURE EN COURS",
+            "type": "afficheur",
+            "titre": "Étape du cycle en clair",
+            "action": "Le menu UTILISATION écrit chaque étape du cycle."
+          },
+          {
+            "code": "Temps avant fermeture t=…",
+            "type": "afficheur",
+            "titre": "Temps de pause en mode automatique",
+            "action": "Compte à rebours avant la refermeture."
+          },
+          {
+            "code": "SECU. CELLULE 1 ACTIVEE",
+            "type": "erreur",
+            "titre": "Une sécurité est active ou défectueuse",
+            "action": "L'afficheur donne le nom de la sécurité et ses bornes (ex. contact ouvert, com-C1 43-44). Vérifier la sécurité et son câblage. Une sécurité non utilisée doit être pontée."
+          },
+          {
+            "code": "SÉCURITÉS DÉTECTÉES",
+            "type": "erreur",
+            "titre": "Plusieurs sécurités actives en même temps",
+            "action": "Noms et bornes : C1 = 44, C2 = 45 (commun 43) ; SH = 47, Sb1 = 48, Sb2 = 49 (commun 46)."
+          },
+          {
+            "code": "FDC ouverture non détecté",
+            "type": "erreur",
+            "titre": "Antipatinage : fin de course ouverture jamais vu",
+            "action": "Vérifier le fin de course (moteur 1 : bornes 36-37), le sens du moteur et le temps de l'écran 11 / 11b, qui doit dépasser le temps réel d'une course. Contact option programmé sur ALARME : il se colle."
+          },
+          {
+            "code": "FDC fermeture non détecté",
+            "type": "erreur",
+            "titre": "Antipatinage : fin de course fermeture jamais vu",
+            "action": "Même contrôle, fin de course fermeture (moteur 1 : bornes 36-38)."
+          },
+          {
+            "code": "FDC OUV-FERM actives en même temps",
+            "type": "erreur",
+            "titre": "Les deux fins de course d'un moteur sont ouverts",
+            "action": "Contrôler le câblage (contacts NF et commun). Sans fins de course raccordés ni pontés, l'armoire reste bloquée."
+          },
+          {
+            "code": "Fusible 12v HS",
+            "type": "erreur",
+            "titre": "Fusible 12 V (600 mA) hors service",
+            "action": "Chercher un court-circuit sur les cellules ou barres palpeuses NPN (bornes 50 à 52) puis remplacer."
+          },
+          {
+            "code": "Fusible 24v HS",
+            "type": "erreur",
+            "titre": "Fusible 24 V (2 A) hors service",
+            "action": "Contrôler les accessoires en 24 V (bornes 3-6 et 39-42) puis remplacer."
+          },
+          {
+            "code": "Sécurité activée + 5 min",
+            "type": "erreur",
+            "titre": "Sécurité maintenue plus de cinq minutes",
+            "action": "Mémorisé dans le menu DÉFAUTS ; un contact option sur ALARME se colle. Vérifier l'alignement et l'état de la sécurité."
+          },
+          {
+            "code": "Défaut d'autotest",
+            "type": "erreur",
+            "titre": "La sécurité ne réagit pas à l'autotest",
+            "action": "Vérifier le câblage 5 fils (émettrice sur 50 et 52). Une sécurité à contact sec (barre avec ampli) doit avoir son autotest sur NON (écrans 210 à 214)."
+          },
+          {
+            "code": "Compteur d'arrêt d'urgence",
+            "type": "afficheur",
+            "titre": "Arrêts d'urgence mémorisés",
+            "action": "Liste du menu DÉFAUTS. L'arrêt d'urgence (bornes 1-2) coupe tout le 24 V."
+          },
+          {
+            "code": "Menu DÉFAUTS",
+            "type": "afficheur",
+            "titre": "10 derniers défauts",
+            "action": "P2 / P3 pour défiler, P1 pour sortir. Effacement avec le mot de passe de programmation (usine 0000)."
+          },
+          {
+            "code": "Impossible d'entrer en programmation",
+            "type": "symptome",
+            "titre": "Défaut bloquant affiché",
+            "action": "Mettre l'armoire sous tension en maintenant P1 appuyé."
+          },
+          {
+            "code": "Sécurité défectueuse, porte à fermer",
+            "type": "symptome",
+            "titre": "Fermer la porte ou régler les fins de course",
+            "action": "Menu MANOEUVRE : P2 ouvre, P3 ferme en marche forcée, P4 sort. Le moteur part après le temps de préavis. À n'utiliser qu'avec la porte en vue."
+          },
+          {
+            "code": "Commandes extérieures sans effet",
+            "type": "symptome",
+            "titre": "Sélecteur en position NUIT ou MARCHE FORCÉE",
+            "action": "Vérifier le sélecteur (bornes 32 à 35) : en NUIT et en marche forcée, l'entrée OUV E n'est plus prise en compte. Deux positions actives à la fois donnent un message d'erreur."
+          },
+          {
+            "code": "La porte se referme toute seule à peine ouverte",
+            "type": "symptome",
+            "titre": "Fonction Blocage active",
+            "action": "Écran 10c : après un passage devant la cellule 1, la temporisation est supprimée."
+          }
+        ],
+        "parametres": {
+          "intro": "Menu PROGRAMMATION, mot de passe usine 0000. Niveau 1 = écrans 10 à 19, niveau 2 = écrans 21 à 220 (accès par l'écran 20). Valeurs usine d'après la feuille « Données d'installation » (page 22).",
+          "navigation": [
+            "P1 (CHANGE / SELECT) : entrer dans les menus, puis choisir.",
+            "P2 (−) et P3 (+) : régler une valeur ou choisir. P4 (VALID) : valider et passer à l'écran suivant.",
+            "Mot de passe : P2 / P3 pour le chiffre, P4 pour passer au suivant.",
+            "En utilisation, P3 allume l'éclairage de l'afficheur et P2 l'éteint.",
+            "Menus : UTILISATION, MANOEUVRE, DÉFAUTS, MAINTENANCE, DIAGNOSTIC (P3 pour passer de l'un à l'autre, P4 pour valider)."
+          ],
+          "groupes": [
+            {
+              "nom": "Niveau 1 — fonctionnement",
+              "items": [
+                {
+                  "code": "10",
+                  "def": "Automatique",
+                  "titre": "Type de fonctionnement",
+                  "valeurs": [
+                    [
+                      "Automatique",
+                      "Ouvre puis referme après temporisation"
+                    ],
+                    [
+                      "Semi-auto 1 bouton",
+                      "Même entrée OUV I / OUV E pour ouvrir et fermer"
+                    ],
+                    [
+                      "Semi-auto 2 boutons",
+                      "Ouvre par OUV I / OUV E, ferme par FERM"
+                    ],
+                    [
+                      "Séquentiel",
+                      "OUV I / OUV E : ouverture, arrêt, fermeture, réouverture…"
+                    ]
+                  ]
+                },
+                {
+                  "code": "10b",
+                  "def": "",
+                  "titre": "Temps de pause avant refermeture",
+                  "valeurs": [
+                    [
+                      "secondes",
+                      "Mode automatique seulement"
+                    ]
+                  ]
+                },
+                {
+                  "code": "10c",
+                  "def": "NON",
+                  "titre": "Blocage (fermeture après passage sur C1)",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Temporisation supprimée après un passage"
+                    ],
+                    [
+                      "NON",
+                      "Temporisation normale"
+                    ]
+                  ]
+                },
+                {
+                  "code": "10d",
+                  "def": "NON",
+                  "titre": "Haut trafic (C1 activée 5 fois)",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Après 5 passages, le temps de pause passe à la valeur réglée ici"
+                    ],
+                    [
+                      "NON",
+                      "Désactivé"
+                    ]
+                  ]
+                },
+                {
+                  "code": "11 / 11b",
+                  "def": "AVEC",
+                  "titre": "Moteur 1 / moteur 2 avec ou sans fins de course",
+                  "valeurs": [
+                    [
+                      "AVEC",
+                      "Temps = antipatinage, supérieur au temps d'une course"
+                    ],
+                    [
+                      "SANS",
+                      "Temps = temps de fonctionnement"
+                    ]
+                  ],
+                  "note": "11b : seulement avec la carte moteur 2."
+                },
+                {
+                  "code": "11c / 11d",
+                  "def": "0 s",
+                  "titre": "Décalage moteur 1 → 2 à l'ouverture, 2 → 1 à la fermeture",
+                  "valeurs": [
+                    [
+                      "secondes",
+                      "Carte moteur 2 embrochée"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "nom": "Niveau 1 — contacts, préavis, cellules",
+              "items": [
+                {
+                  "code": "12",
+                  "def": "INACTIF",
+                  "titre": "Contact frein (option 1, bornes 15-16)",
+                  "valeurs": [
+                    [
+                      "Frein synchronisé",
+                      "Avec le moteur"
+                    ],
+                    [
+                      "Retardé à l'ouverture",
+                      "500 ms après l'arrêt à l'ouverture"
+                    ],
+                    [
+                      "Retardé ouverture et fermeture",
+                      "500 ms après l'arrêt dans les deux sens"
+                    ],
+                    [
+                      "Retardé ouverture, avancé fermeture",
+                      "500 ms de retard à l'ouverture, d'avance à la fermeture"
+                    ]
+                  ]
+                },
+                {
+                  "code": "13 / 14 / 15",
+                  "def": "INACTIF",
+                  "titre": "Contacts option 2, 3 et 4 (bornes 17 à 22)",
+                  "valeurs": [
+                    [
+                      "Gâche",
+                      "Pendant le préavis d'ouverture et 1 s après"
+                    ],
+                    [
+                      "Minuterie 1 / 2",
+                      "Éclairage temporisé, voir chronogramme p. 15"
+                    ],
+                    [
+                      "Vanne 1 / 2",
+                      "Voir chronogramme p. 15"
+                    ],
+                    [
+                      "Porte fermée / Porte ouverte",
+                      "Information d'état"
+                    ],
+                    [
+                      "Ouverture / Fermeture / Mouvement",
+                      "Pendant le mouvement"
+                    ],
+                    [
+                      "Alarme",
+                      "Défaut bloquant (FDC, autotest) ou sécurité plus de 5 min"
+                    ],
+                    [
+                      "Sécurité",
+                      "Dès qu'une sécurité est activée"
+                    ]
+                  ],
+                  "note": "Fonction autotest par contact sec : uniquement sur l'option 3. Hors tension, options 1, 2, 3 ouvertes et option 4 fermée."
+                },
+                {
+                  "code": "16 / 17",
+                  "def": "",
+                  "titre": "Préavis à l'ouverture / à la fermeture",
+                  "valeurs": [
+                    [
+                      "secondes",
+                      "Réglage P2 / P3 (les écrans de la notice montrent 2 s)"
+                    ]
+                  ]
+                },
+                {
+                  "code": "18 / 19",
+                  "def": "NON",
+                  "titre": "Cellule 1 / 2 en ADMAP (test avant ouverture)",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Cellule occultée : feux et éclairage s'allument, ouverture seulement cellule libre. Obligatoire sur une porte collective"
+                    ],
+                    [
+                      "NON",
+                      "Active à la fermeture seulement"
+                    ]
+                  ]
+                },
+                {
+                  "code": "20",
+                  "def": "NON",
+                  "titre": "Accès au niveau 2",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Fonctions avancées"
+                    ],
+                    [
+                      "NON",
+                      "Sortie de programmation"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "nom": "Niveau 2 — sélecteur, feux, frein",
+              "items": [
+                {
+                  "code": "21",
+                  "def": "NON",
+                  "titre": "Utilisation du sélecteur",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Entrées 32 à 35 prises en compte : semi-auto, nuit, marche forcée"
+                    ],
+                    [
+                      "NON",
+                      "Ignoré"
+                    ]
+                  ]
+                },
+                {
+                  "code": "21a",
+                  "def": "",
+                  "titre": "Sélecteur en semi-auto",
+                  "valeurs": [
+                    [
+                      "1 bouton",
+                      "Même commande pour ouvrir et fermer"
+                    ],
+                    [
+                      "2 boutons",
+                      "Commandes séparées"
+                    ]
+                  ]
+                },
+                {
+                  "code": "22",
+                  "def": "ATTENTE",
+                  "titre": "Action à la mise sous tension",
+                  "valeurs": [
+                    [
+                      "ATTENTE",
+                      "Attend un ordre"
+                    ],
+                    [
+                      "FERMETURE",
+                      "Ferme jusqu'au fin de course"
+                    ]
+                  ]
+                },
+                {
+                  "code": "23",
+                  "def": "NON",
+                  "titre": "Anti-ouverture manuelle",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Referme si le fin de course fermeture est relâché à l'arrêt"
+                    ],
+                    [
+                      "NON",
+                      "Désactivé"
+                    ]
+                  ]
+                },
+                {
+                  "code": "24",
+                  "def": "CLIGNOTANTE",
+                  "titre": "Sorties feux orange (CL1-CL2)",
+                  "valeurs": [
+                    [
+                      "CLIGNOTANTE",
+                      "CL1 et CL2 alternent (feux sans clignoteur)"
+                    ],
+                    [
+                      "FIXE",
+                      "CL1 fixe (feu avec clignoteur intégré)"
+                    ]
+                  ]
+                },
+                {
+                  "code": "25",
+                  "def": "CYCLE",
+                  "titre": "Sortie éclairage de zone",
+                  "valeurs": [
+                    [
+                      "CYCLE",
+                      "Pendant tout le cycle"
+                    ],
+                    [
+                      "TEMPORISÉ",
+                      "Reste allumée le temps réglé après l'arrêt"
+                    ]
+                  ]
+                },
+                {
+                  "code": "25a",
+                  "def": "ÉTEINT",
+                  "titre": "Éclairage de zone pendant la pause",
+                  "valeurs": [
+                    [
+                      "ÉTEINT",
+                      "Éteint"
+                    ],
+                    [
+                      "ALLUMÉ",
+                      "Allumé"
+                    ]
+                  ]
+                },
+                {
+                  "code": "26",
+                  "def": "OUVERT (NO)",
+                  "titre": "Contact frein au repos",
+                  "valeurs": [
+                    [
+                      "OUVERT",
+                      "NO"
+                    ],
+                    [
+                      "FERMÉ",
+                      "NF"
+                    ]
+                  ]
+                },
+                {
+                  "code": "26 (ré-inversion)",
+                  "def": "CHANGE",
+                  "titre": "Frein pendant les ré-inversions",
+                  "valeurs": [
+                    [
+                      "CHANGE",
+                      "Change d'état"
+                    ],
+                    [
+                      "NE CHANGE PAS",
+                      "À utiliser par exemple avec un variateur"
+                    ]
+                  ]
+                },
+                {
+                  "code": "27 / 28 / 29",
+                  "def": "NO / NO / NF",
+                  "titre": "Options 2, 3 et 4 au repos",
+                  "valeurs": [
+                    [
+                      "OUVERT / FERMÉ",
+                      "Proposé si le contact est activé au niveau 1"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "nom": "Niveau 2 — sécurités, piéton, maintenance",
+              "items": [
+                {
+                  "code": "210 à 214",
+                  "def": "NON",
+                  "titre": "Autotest cellules 1 et 2, sécu basses 1 et 2, sécu haute",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Sécurité à cellules NPN (ex. barres palpeuses AFCA), testée avant chaque mouvement"
+                    ],
+                    [
+                      "NON",
+                      "Sécurité à contact sec NF (ex. barre avec ampli)"
+                    ]
+                  ]
+                },
+                {
+                  "code": "215",
+                  "def": "INVERSION",
+                  "titre": "Action sur cellule 1 ou 2",
+                  "valeurs": [
+                    [
+                      "INVERSION MVT",
+                      "Réouverture"
+                    ],
+                    [
+                      "ARRÊT",
+                      "Arrêt, puis reprise de la fermeture cellule libérée"
+                    ]
+                  ]
+                },
+                {
+                  "code": "216",
+                  "def": "INVERSION",
+                  "titre": "Action sur SB1, SB2, SH",
+                  "valeurs": [
+                    [
+                      "INVERSION MVT",
+                      "Inversion totale"
+                    ],
+                    [
+                      "ARRÊT",
+                      "Inversion 3 s puis reprise ; arrêt à la 3e détection"
+                    ]
+                  ]
+                },
+                {
+                  "code": "217",
+                  "def": "",
+                  "titre": "Temps d'ouverture piéton",
+                  "valeurs": [
+                    [
+                      "secondes",
+                      "La fermeture partielle dure ce temps + 3 s"
+                    ]
+                  ]
+                },
+                {
+                  "code": "218",
+                  "def": "NON",
+                  "titre": "Suivi de la maintenance",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Seuil (218b), préavis en cycles (218c), signalisation sur feux ou option 4 (218d)"
+                    ],
+                    [
+                      "NON",
+                      "Désactivé"
+                    ]
+                  ]
+                },
+                {
+                  "code": "218a",
+                  "def": "",
+                  "titre": "Semi-auto 2 boutons une fois le seuil atteint",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Seuls FERM et FERM F ferment ; augmenter le seuil ou annuler pour revenir à la normale"
+                    ],
+                    [
+                      "NON",
+                      "Fonctionnement inchangé"
+                    ]
+                  ]
+                },
+                {
+                  "code": "219",
+                  "def": "INTÉRIEURE",
+                  "titre": "Priorité de passage (carte GTC)",
+                  "valeurs": [
+                    [
+                      "INTÉRIEURE / EXTÉRIEURE",
+                      "Écran proposé si la carte est détectée"
+                    ]
+                  ]
+                },
+                {
+                  "code": "220",
+                  "def": "NON",
+                  "titre": "Changer le mot de passe",
+                  "valeurs": [
+                    [
+                      "OUI",
+                      "Nouveau mot de passe de programmation"
+                    ]
+                  ]
+                },
+                {
+                  "code": "30",
+                  "def": "NON",
+                  "titre": "Menu niveau 3 (usine)",
+                  "valeurs": [
+                    [
+                      "—",
+                      "Réservé au fabricant, mot de passe usine"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "bornier": {
+          "groupes": [
+            {
+              "nom": "Alimentation carte mère",
+              "bornes": [
+                {
+                  "n": "53 · 54 · 55",
+                  "label": "Sélection de tension",
+                  "desc": "Pont 53-54 = 230 V, pont 53-55 = 400 V.",
+                  "t": "alim"
+                },
+                {
+                  "n": "L1 · L2 · L3 · N · Terre",
+                  "label": "Alimentation 230 V mono, 230 V tri ou 400 V tri",
+                  "desc": "230 V tri : raccorder la 3e phase (voir schéma p. 7). Carte sur plaque de fond métallique reliée à la terre.",
+                  "t": "alim"
+                },
+                {
+                  "n": "1 · 2",
+                  "label": "Arrêt d'urgence",
+                  "desc": "Contact NF, coupure totale du 24 V.",
+                  "t": "nf"
+                }
+              ]
+            },
+            {
+              "nom": "Sorties (3 à 22 et 39 à 42)",
+              "bornes": [
+                {
+                  "n": "3 à 6",
+                  "label": "0 V~",
+                  "desc": "Sortie 24 V~, 60 VA.",
+                  "t": "alim"
+                },
+                {
+                  "n": "39 à 42",
+                  "label": "24 V~",
+                  "desc": "Sortie 24 V~, 60 VA.",
+                  "t": "alim"
+                },
+                {
+                  "n": "7 · 8 · 9",
+                  "label": "Feux orange",
+                  "desc": "7 = commun, 8 = feu 1 (CL1), 9 = feu 2 (CL2), contacts secs.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "10 · 11",
+                  "label": "Éclairage de zone",
+                  "desc": "Contact sec.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "12 · 13 · 14",
+                  "label": "Information de mouvement",
+                  "desc": "12 = commun, 13 = NO actif à l'ouverture, 14 = NO actif à la fermeture.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "15 · 16",
+                  "label": "Option 1 (frein)",
+                  "desc": "Contact sec programmable, 30 A maxi d'après la page 6.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "17 · 18",
+                  "label": "Option 2",
+                  "desc": "Contact sec programmable, 5 A maxi.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "19 · 20",
+                  "label": "Option 3",
+                  "desc": "Contact sec programmable, 5 A maxi ; autotest par contact sec possible.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "21 · 22",
+                  "label": "Option 4",
+                  "desc": "Contact sec programmable, 5 A maxi. Fermé hors tension.",
+                  "t": "sortie"
+                }
+              ]
+            },
+            {
+              "nom": "Commandes, sélecteur, fins de course",
+              "bornes": [
+                {
+                  "n": "23 · 28",
+                  "label": "Communs des commandes",
+                  "desc": "23 : ouvertures ; 28 : stop et fermetures.",
+                  "t": "autre"
+                },
+                {
+                  "n": "24",
+                  "label": "OUV I",
+                  "desc": "Ouverture intérieure.",
+                  "t": "no"
+                },
+                {
+                  "n": "25",
+                  "label": "OUV E",
+                  "desc": "Ouverture extérieure.",
+                  "t": "no"
+                },
+                {
+                  "n": "26",
+                  "label": "OUV P",
+                  "desc": "Ouverture partielle (piéton).",
+                  "t": "no"
+                },
+                {
+                  "n": "27",
+                  "label": "OUV F",
+                  "desc": "Ouverture forcée, homme mort.",
+                  "t": "no"
+                },
+                {
+                  "n": "29",
+                  "label": "STOP",
+                  "desc": "Contact NF.",
+                  "t": "nf"
+                },
+                {
+                  "n": "30",
+                  "label": "FERM",
+                  "desc": "Fermeture automatique.",
+                  "t": "no"
+                },
+                {
+                  "n": "31",
+                  "label": "FERM F",
+                  "desc": "Fermeture forcée, homme mort.",
+                  "t": "no"
+                },
+                {
+                  "n": "32",
+                  "label": "COM sélecteur",
+                  "desc": "Commun du sélecteur.",
+                  "t": "autre"
+                },
+                {
+                  "n": "33 · 34 · 35",
+                  "label": "SEL S · SEL N · SEL F",
+                  "desc": "Semi-auto, nuit, marche forcée. Une seule à la fois.",
+                  "t": "no"
+                },
+                {
+                  "n": "36",
+                  "label": "COM fins de course moteur 1",
+                  "desc": "Commun.",
+                  "t": "autre"
+                },
+                {
+                  "n": "37",
+                  "label": "FDC O moteur 1",
+                  "desc": "Fin de course ouverture, NF.",
+                  "t": "nf"
+                },
+                {
+                  "n": "38",
+                  "label": "FDC F moteur 1",
+                  "desc": "Fin de course fermeture, NF.",
+                  "t": "nf"
+                }
+              ]
+            },
+            {
+              "nom": "Sécurités (43 à 52)",
+              "bornes": [
+                {
+                  "n": "43",
+                  "label": "COM cellules",
+                  "desc": "Commun.",
+                  "t": "autre"
+                },
+                {
+                  "n": "44 · 45",
+                  "label": "C1 · C2",
+                  "desc": "Cellules 1 et 2, contact NF.",
+                  "t": "nf"
+                },
+                {
+                  "n": "46",
+                  "label": "COM barres palpeuses",
+                  "desc": "Commun.",
+                  "t": "autre"
+                },
+                {
+                  "n": "47",
+                  "label": "SH",
+                  "desc": "Sécurité haute, NF.",
+                  "t": "nf"
+                },
+                {
+                  "n": "48 · 49",
+                  "label": "SB1 · SB2",
+                  "desc": "Sécurités basses 1 et 2, NF.",
+                  "t": "nf"
+                },
+                {
+                  "n": "50",
+                  "label": "Alim − cellules NPN",
+                  "desc": "12 V.",
+                  "t": "alim"
+                },
+                {
+                  "n": "51",
+                  "label": "A1 : alim + cellules NPN",
+                  "desc": "Permanent.",
+                  "t": "alim"
+                },
+                {
+                  "n": "52",
+                  "label": "A2 : alim + émettrice (autotest)",
+                  "desc": "Alimentation coupée pour le test.",
+                  "t": "alim"
+                }
+              ]
+            },
+            {
+              "nom": "Cartes moteur 1 et 2",
+              "bornes": [
+                {
+                  "n": "L1 · L2 · L3",
+                  "label": "Alimentation de la carte moteur",
+                  "desc": "230 V mono ou 230 / 400 V tri. Positionner le cavalier de tension : pont ouvert = mono, fermé = tri.",
+                  "t": "alim"
+                },
+                {
+                  "n": "U · V · W",
+                  "label": "Moteur",
+                  "desc": "Mono : U = commun, V = ouverture, W = fermeture, condensateur entre V et W. Tri : U, V, W.",
+                  "t": "sortie"
+                },
+                {
+                  "n": "COM · FDCO · FDCF (carte moteur 2)",
+                  "label": "Fins de course moteur 2",
+                  "desc": "Commun, ouverture, fermeture.",
+                  "t": "nf"
+                }
+              ]
+            }
+          ],
+          "fusibles": "Protection 230 / 400 V : 1 A. 12 V : 600 mA. 24 V : 2 A. Carte moteur : 3 fusibles 10 A retardés. Transformateur 75 VA (60 VA disponibles en 24 V). Température −15 / +70 °C.",
+          "notes": [
+            "Commandes et sécurités en contact sec uniquement : une tension sur ces entrées détruit la platine.",
+            "Toutes les sécurités non utilisées sont à ponter. Les fins de course non raccordés ni pontés bloquent l'armoire.",
+            "La carte moteur 2 se monte sous la carte moteur 1.",
+            "Barres palpeuses AFCA 5 fils avec autotest : émettrice bleu → 50, marron → 52 ; réceptrice marron → 51, noir → 47, 48 ou 49, bleu → 46 (dessin p. 10). Le texte de la même page écrit « borne 45 » pour ce fil bleu : le dessin montre 46.",
+            "Barres palpeuses AFCA 3 fils sans autotest : bleus → 46, marrons → 51, noir → 47, 48 ou 49."
+          ]
+        },
+        "apprentissage": {
+          "avant": [
+            "Pont 53-54 (230 V) ou 53-55 (400 V) selon l'alimentation.",
+            "Cavalier de tension de chaque carte moteur.",
+            "Carte sur plaque métallique reliée à la terre.",
+            "Sécurités inutilisées pontées, fins de course raccordés.",
+            "Alimenter suivant le schéma p. 7."
+          ],
+          "etapes": [
+            "Menu DIAGNOSTIC : tester les sécurités, puis les commandes (P1 pour avancer), puis les relais (moteurs en maintenant P3, P4 pour le relais suivant).",
+            "Menu MANOEUVRE : vérifier le sens des moteurs et régler les fins de course (P2 ouvre, P3 ferme).",
+            "Appuyer sur P1, choisir PROGRAMMATION, mot de passe 0000.",
+            "Régler les écrans 10 à 19, puis le niveau 2 si besoin (écran 20 sur OUI).",
+            "Menu UTILISATION : faire un cycle complet et essayer chaque sécurité."
+          ],
+          "apres": [
+            "Noter les réglages sur la feuille « Données d'installation » (p. 22).",
+            "Menu MAINTENANCE : saisir l'intervention (date et motif) ; remise à zéro du compteur partiel possible.",
+            "La notice cite un module mémoire en option pour copier les paramètres sur une autre Modulis 3."
           ]
         }
       },

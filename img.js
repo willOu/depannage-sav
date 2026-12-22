@@ -433,6 +433,15 @@
       S("afca-fpass-p10", "Schéma armoire de commande PD19", 8, "Caractéristiques de la PD19 et schéma de la carte avec ses borniers (page imprimée 8)."),
       S("afca-fpass-p21", "Raccordement feu orange, antenne, cellules, éclairage", 19, "Exemple de cellule SENSIVA, feu LUMOS M avec antenne, éclairage 230 V (page imprimée 19).")
     ],
+    "afca-modulis3": [
+      S("afca-mod3-p06", "Raccordements carte mère", 6, "Bornes 1 à 52 : sorties, commandes, sélecteur, fins de course, sécurités."),
+      S("afca-mod3-p07", "Alimentation carte mère", 7, "230 V ou 400 V, pont 53-54 / 53-55, liste des bornes 1 à 55."),
+      S("afca-mod3-p08", "Carte moteur 1", 8, "Moteur mono ou tri, cavalier de tension."),
+      S("afca-mod3-p09", "Carte moteur 2", 9, "Moteur et fins de course, montée sous la carte moteur 1."),
+      S("afca-mod3-p10", "Barres palpeuses AFCA", 10, "Avec autotest (5 fils) et sans autotest (3 fils). Le texte écrit borne 45 pour le bleu récepteur, le dessin montre 46."),
+      S("afca-mod3-p14", "Chronogramme du contact frein", 14, "Écrans 11 à 12 et 4 modes de frein."),
+      S("afca-mod3-p15", "Chronogramme des contacts option", 15, "11 modes des options 2, 3 et 4.")
+    ],
     "afca-startindus": [
       S("afca-si-p03", "Alimentation de la carte", 3, "Alimentation 230 / 400 V et raccordement moteur."),
       S("afca-si-p04", "Raccordements", 4, "Bornier complet 1 à 31, entrées, alimentations, options."),

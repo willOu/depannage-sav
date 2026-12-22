@@ -587,6 +587,16 @@ window.NOTICES_PDF = {
 "m": 0
 }
 ],
+"afca-modulis3": [
+{
+"f": "notices/modulis-3-19-1-a-81-22-06-05.pdf",
+"t": "Notice AFCA Modulis 3",
+"p": 27,
+"pt": 27,
+"ko": 3354,
+"m": 0
+}
+],
 "afca-startindus": [
 {
 "f": "notices/283-notice-start-indus-v1-11-15-04-14.pdf",
