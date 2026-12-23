@@ -490,7 +490,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* v2.80 : schéma de câblage, remplacement, mode atelier */
 .plsel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px;margin-bottom:12px}.plg{margin-top:10px}.plg>b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 .plck{display:flex;gap:9px;align-items:center;padding:6px 2px;font-size:14px;cursor:pointer}.plck input{width:20px;height:20px;flex:none}.plck small{display:block;color:var(--muted);font-size:12px}
-.plt{font:700 12.5px ui-monospace,Menlo,monospace;border-left:4px solid var(--tc,var(--line));padding:2px 7px;background:var(--bg);border-radius:4px;min-width:58px;flex:none}
+.plt{font:700 12.5px ui-monospace,Menlo,monospace;border-left:4px solid var(--tc,var(--line));padding:2px 7px;background:var(--bg);border-radius:4px;min-width:58px;flex:none}.plck .plt{flex:0 1 auto;max-width:50%}.plck>span:last-child{min-width:0;flex:1}.pltab .plt{display:inline-block;box-sizing:border-box;width:max-content;max-width:38vw;white-space:normal}
 .plsvg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}.plc{fill:var(--bg);stroke:var(--line);stroke-width:2}.plct{font:700 15px system-ui,sans-serif;fill:var(--ink)}.plp{fill:var(--card);stroke:var(--line)}.plpt{font:700 12px ui-monospace,Menlo,monospace;fill:var(--ink)}.pld{fill:var(--card);stroke-width:2.5}.pln{font:700 13px system-ui,sans-serif;fill:var(--ink)}.pls{font:11.5px system-ui,sans-serif;fill:var(--muted)}
 .pllg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:8px 2px}.pllg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .pltab{width:100%;border-collapse:collapse;font-size:13.5px}.pltab td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}.pltab td:first-child{width:1%;white-space:nowrap}
@@ -1003,11 +1003,15 @@ function codeCard(x, ctx, q){
   const hl = s => q ? highlight(s, q) : esc(s);
   return `<div class="code"><div class="k">${hl(x.code)}</div><div class="t">${hl(x.titre)} <span class="p">${TYPES[x.type]||x.type}</span>${x.p?` <span class="p">contrôle de base</span>`:""}</div><div class="a">${hl(x.action)}</div>${ctx?`<div class="ctx">${ctx}</div>`:""}</div>`;
 }
+/* surlignage sur le texte d'origine, sans tenir compte des accents ; échappé morceau par morceau */
 function highlight(s, q){
-  const words = norm(q).split(" ").filter(w => w.length > 1);
-  let out = esc(s);
-  words.forEach(w => { const re = new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")", "ig"); out = out.replace(re, "<mark>$1</mark>"); });
-  return out;
+  const t = String(s), words = norm(q).split(" ").filter(w => w.length > 1);
+  let b = ""; for (let i = 0; i < t.length; i++) b += (t[i].normalize("NFD")[0] || t[i]).toLowerCase()[0];
+  const r = []; words.forEach(w => { let i = -1; while ((i = b.indexOf(w, i + 1)) >= 0) r.push([i, i + w.length]); });
+  r.sort((x, y) => x[0] - y[0]);
+  let out = "", last = 0;
+  r.forEach(([x, y]) => { if (x < last) return; out += esc(t.slice(last, x)) + "<mark>" + esc(t.slice(x, y)) + "</mark>"; last = y; });
+  return out + esc(t.slice(last));
 }
 
 
@@ -1044,6 +1048,7 @@ function drawScreen(e, rep, ei){
 }
 
 /* ---------- recherche ---------- */
+const COURT = /^[a-z]{1,2}\d{1,2}$/; /* code court : E8, L1, S1… */
 function viewSearch(q){
   setHead("Recherche", true);
   const words = norm(q).split(" ").filter(Boolean);
@@ -1051,8 +1056,10 @@ function viewSearch(q){
   const codes = [], terms = [], boards = [], params = [];
   BOARDS.forEach(({m, c}) => {
     const ctx = `<span class="badge" style="--c:${m.couleur}">${esc(m.nom)}</span>${esc(c.nom)}`;
-    const bt = norm(`${m.nom} ${m.alias || ""} ${c.nom} ${c.modeles} ${c.type} ${c.alias || ""}`), bc = bt.replace(/ /g, "");
-    if (words.every(w => bt.includes(w) || bc.includes(w)) || bc.includes(norm(q).replace(/ /g, ""))) boards.push({m, c});
+    /* nom écrit collé ou séparé (« b701dchp ») : seulement à partir d'un début de mot ; un code court (« E8 ») doit commencer un mot */
+    const bt = norm(`${m.nom} ${m.alias || ""} ${c.nom} ${c.modeles} ${c.type} ${c.alias || ""}`), bw = bt.split(/[^a-z0-9]+/).filter(Boolean), bs = bw.map((_, i) => bw.slice(i).join(""));
+    const colle = w => { const k = w.replace(/ /g, ""); return !!k && (COURT.test(k) ? bw.some(x => x.startsWith(k)) : bs.some(x => x.startsWith(k))); };
+    if (words.every(w => (!COURT.test(w) && bt.includes(w)) || colle(w)) || colle(norm(q))) boards.push({m, c});
     c.codes.forEach(x => {
       const exact = norm(x.code) === norm(q);
       if (exact || match(`${m.nom} ${c.nom} ${x.code} ${x.titre} ${x.action}`)) codes.push({ x, ctx, exact, id: c.id });
@@ -1084,12 +1091,12 @@ function viewSearch(q){
   try { if (window.accDeep) h += accDeep(q); } catch (e) {} /* ACC */
   const vide = !h;
   if (!h){
-    h = `<div class="empty">Rien trouvé pour « ${esc(q)} ».<br>Essayez le code seul (ex. <b>E8</b>), un mot (ex. <b>encodeur</b>), la marque, ou décrivez la panne (ex. <b>le portail ne s'ouvre pas</b>).</div>` +
+    h = `<div class="empty" id="rien">Rien trouvé pour « ${esc(q)} ».<br>Essayez le code seul (ex. <b>E8</b>), un mot (ex. <b>encodeur</b>), la marque, ou décrivez la panne (ex. <b>le portail ne s'ouvre pas</b>).</div>` +
       (window.viewDiag ? `<button class="dbtn" onclick="go('#/d')">Diagnostic guidé : trouver la panne en quelques questions<small>Répondez à quelques questions plutôt que de chercher un mot</small></button>` : "");
   }
   app.innerHTML = h + `<div id="nsearch"></div>`;
   /* PDF : recherche dans le texte des notices ; « sans résultat » seulement si les notices n'ont rien non plus */
-  const fin = n => { if (vide && n === 0 && window.SYNC && SYNC.vide) SYNC.vide(q); }; /* SYNC */
+  const fin = n => { const v = $("#rien"); if (vide && n > 0 && v) v.innerHTML = `Rien dans les fiches pour « ${esc(q)} », mais ${n} notice${n > 1 ? "s" : ""} PDF en parle${n > 1 ? "nt" : ""} : voir plus bas.`; if (vide && n === 0 && window.SYNC && SYNC.vide) SYNC.vide(q); }; /* SYNC */
   if (window.noticeSearch) noticeSearch(q, $("#nsearch")).then(fin, () => fin(0)); else fin(0);
 }
 

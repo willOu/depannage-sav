@@ -198,6 +198,13 @@ const NOTICES = {
 };
 
 const CHANGELOG = [
+  { v: "3.05", date: "2026-12-23", titre: "Corrections de la recherche et des schémas", items: [
+    "Recherche dans les notices : 16 notices récentes ajoutées (BFT RIGEL 6, HYPERFOR 4000, Modulis 3, Magnetic, BL12, SMINN, SICK, Grizzly, kit TCO7SG) ; le bouton « Chercher ce code dans la notice PDF » les prend en compte",
+    "Recherche d'un code court (E8, E2, S1…) : les cartes sans rapport ne sortent plus",
+    "Résultats : texte abîmé avec les mots très courts corrigé, mots avec accent surlignés, plus de « Rien trouvé » quand des notices en parlent",
+    "Schéma de câblage personnalisé : ne dépasse plus de l'écran du téléphone",
+    "Modulis 3 : « non indiqué » quand la notice ne donne pas la valeur usine"
+  ] },
   { v: "3.04", date: "2026-12-22", titre: "AFCA Modulis 3 (armoire universelle)", items: [
     "Nouvelle fiche AFCA / ERF Modulis 3 : bornier complet (1 à 55 et cartes moteur), écrans de programmation 10 à 220 avec valeurs usine, défauts et menus de diagnostic",
     "Raccordement des barres palpeuses AFCA avec et sans autotest",
@@ -34251,7 +34258,7 @@ const MARQUES = [
                 },
                 {
                   "code": "10b",
-                  "def": "",
+                  "def": "non indiqué",
                   "titre": "Temps de pause avant refermeture",
                   "valeurs": [
                     [
@@ -34383,7 +34390,7 @@ const MARQUES = [
                 },
                 {
                   "code": "16 / 17",
-                  "def": "",
+                  "def": "non indiqué",
                   "titre": "Préavis à l'ouverture / à la fermeture",
                   "valeurs": [
                     [
@@ -34444,7 +34451,7 @@ const MARQUES = [
                 },
                 {
                   "code": "21a",
-                  "def": "",
+                  "def": "non indiqué",
                   "titre": "Sélecteur en semi-auto",
                   "valeurs": [
                     [
@@ -34625,7 +34632,7 @@ const MARQUES = [
                 },
                 {
                   "code": "217",
-                  "def": "",
+                  "def": "non indiqué",
                   "titre": "Temps d'ouverture piéton",
                   "valeurs": [
                     [
@@ -34651,7 +34658,7 @@ const MARQUES = [
                 },
                 {
                   "code": "218a",
-                  "def": "",
+                  "def": "non indiqué",
                   "titre": "Semi-auto 2 boutons une fois le seuil atteint",
                   "valeurs": [
                     [
